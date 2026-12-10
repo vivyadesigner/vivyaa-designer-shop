@@ -23,13 +23,14 @@
 <button id="orderNowBtn" onclick="startOrder()">ORDER NOW</button></section>
 
 <section id="checkout" class="panel hidden"><button class="outline" onclick="openProduct(cur&&cur.key)">← Back</button><h2>Delivery Details</h2><div id="chosen"></div>
-<form id="orderForm"><label>Customer Name *</label><input name="name" required><label>Mobile Number *</label><input name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"><label>PIN Code * (state, district &amp; taluk fill automatically)</label><input name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric"><p id="pinMsg" class="muted" style="margin:-6px 0 10px"></p><label>State *</label><input name="state" required><label>District *</label><input name="district" required><label>Taluk</label><input name="taluk"><label>Village / Town / City *</label><input name="city" required><label>House / Flat / Door Number *</label><input name="house" required><label>Building / Apartment</label><input name="building"><label>Street / Road *</label><input name="street" required><label>Area / Locality *</label><input name="area" required list="areas"><datalist id="areas"></datalist><label>Landmark</label><input name="landmark"><button type="submit">Continue to Payment</button></form>
-<div id="paymentStep" class="panel hidden" style="margin-top:18px"><h3>Pay with UPI</h3><p>Amount to pay: <b id="payAmt"></b></p>
-<div class="upibtns"><button type="button" onclick="payWith('gpay')">Google Pay</button><button type="button" onclick="payWith('phonepe')">PhonePe</button><button type="button" onclick="payWith('paytm')">Paytm</button><button type="button" class="outline" onclick="payWith('any')">Other UPI app</button></div>
+<form id="orderForm"><label>Gift card code (optional)</label><div style="display:flex;gap:6px"><input id="gcCode" placeholder="VG-XXXX-XXXX-XXXX" autocomplete="off" style="margin:0"><button type="button" id="gcBtn" onclick="giftBtn()" style="flex:0 0 auto">Apply</button></div><p id="gcMsg" class="muted" style="margin:6px 0 14px"></p><label>Customer Name *</label><input name="name" required><label>Mobile Number *</label><input name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"><label>PIN Code * (state, district &amp; taluk fill automatically)</label><input name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric"><p id="pinMsg" class="muted" style="margin:-6px 0 10px"></p><label>State *</label><input name="state" required><label>District *</label><input name="district" required><label>Taluk</label><input name="taluk"><label>Village / Town / City *</label><input name="city" required><label>House / Flat / Door Number *</label><input name="house" required><label>Building / Apartment</label><input name="building"><label>Street / Road *</label><input name="street" required><label>Area / Locality *</label><input name="area" required list="areas"><datalist id="areas"></datalist><label>Landmark</label><input name="landmark"><button type="submit">Continue to Payment</button></form>
+<div id="paymentStep" class="panel hidden" style="margin-top:18px"><h3>Payment</h3><p>Amount to pay: <b id="payAmt"></b></p>
+<div id="upiPart"><div class="upibtns"><button type="button" onclick="payWith('gpay')">Google Pay</button><button type="button" onclick="payWith('phonepe')">PhonePe</button><button type="button" onclick="payWith('paytm')">Paytm</button><button type="button" class="outline" onclick="payWith('any')">Other UPI app</button></div>
 <p class="muted">Tap your app. The amount is filled automatically. Or scan this QR code with any UPI app:</p><div id="qr" style="margin:12px 0"></div>
 <p>UPI ID: <b id="upiIdTxt"></b> <button type="button" class="outline" style="padding:4px 10px" onclick="copyUPI()">Copy</button></p>
 <hr style="border:0;border-top:1px solid #dfcfaa;margin:14px 0">
-<p><b>After paying</b>, enter the UPI transaction ID (UTR, 12 digits) shown in your payment app:</p><input id="utr" placeholder="Example: 412345678901">
+<p><b>After paying</b>, enter the UPI transaction ID (UTR, 12 digits) shown in your payment app:</p><input id="utr" placeholder="Example: 412345678901"></div>
+<p id="freeMsg" class="hidden"><b>Your gift card covers the full amount. No payment is needed.</b></p>
 <button type="button" id="paidBtn" onclick="submitPayment()">I have paid - Submit order</button>
 <p><button type="button" class="outline" onclick="backToAddress()">Edit Address</button></p></div></section>
 
@@ -39,8 +40,9 @@
 
 <section id="login" class="panel hidden"><h2>Admin Login</h2><label>Email</label><input id="lemail" type="email" autocomplete="username"><label>Password</label><input id="lpass" type="password" autocomplete="current-password"><button onclick="doLogin()">Login</button> <button class="outline" onclick="showStore()">Back</button><p id="lerr" class="muted"></p></section>
 
-<section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
+<section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
 <div id="ordersTab"><h3>Customer Orders</h3><div id="orders"></div></div>
+<div id="giftTab" class="hidden"><h3>Generate Gift Card</h3><form id="giftForm"><label>Gift card amount (₹)</label><input name="amount" type="number" min="1" required><label>Note (optional, e.g. name of the person)</label><input name="note"><button>Generate gift card</button></form><p class="muted">Valid for 60 days from today. Can be used only once. If the product costs less than the gift card, the extra amount is not carried forward.</p><h3>All Gift Cards</h3><div id="giftList"></div></div>
 <div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code</label><input name="code" placeholder="VD-001"><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
 <label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
@@ -71,6 +73,11 @@ const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 const dsc=p=>Math.min(90,Math.max(0,Number(p.discount||0)));
 const eff=p=>dsc(p)?Math.round(Number(p.price)*(100-dsc(p))/100):Number(p.price);
 const tot=p=>eff(p)+Number(p.shipping||0);
+const isSold=p=>!!(p&&(p.sold||p.soldBy));
+let gift=null,gifts=[];
+const pay=()=>Math.max(0,tot(selected)-(gift?Number(gift.amount):0));
+const fmtD=ms=>new Date(ms).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const DAY=86400000;
 const priceHTML=p=>dsc(p)?`<span class="mrp">₹${esc(p.price)}</span> ₹${eff(p)} <span class="off">(${dsc(p)}% OFF)</span>`:`₹${esc(p.price)}`;
 const shipTxt=p=>Number(p.shipping||0)>0?'+ ₹'+esc(p.shipping)+' shipping':'Free shipping';
 const sizesOf=p=>!p||!p.sizes?[]:(Array.isArray(p.sizes)?p.sizes:Object.values(p.sizes)).filter(Boolean);
@@ -91,13 +98,18 @@ if(ready){
   auth.onAuthStateChanged(u=>{
     isAdmin=!!u;
     if(u){
+      db.ref('giftcards').on('value',s=>{
+        const v=s.val()||{};
+        gifts=Object.keys(v).map(k=>Object.assign({key:k},v[k])).sort((a,b)=>(b.created||0)-(a.created||0));
+        renderGifts();
+      });
       db.ref('orders').on('value',s=>{
         const v=s.val()||{};
         orders=Object.keys(v).map(k=>Object.assign({key:k},v[k])).sort((a,b)=>(b.ts||0)-(a.ts||0));
-        renderAdmin();
+        renderAdmin();renderGifts();
       });
     }else{
-      db.ref('orders').off();orders=[];
+      db.ref('orders').off();db.ref('giftcards').off();orders=[];gifts=[];
       if(!$('admin').classList.contains('hidden'))showStore();
     }
     renderAdmin();
@@ -112,8 +124,8 @@ function showStore(){hideAll();$('store').classList.remove('hidden');window.scro
 
 // ===== Store =====
 function render(){
-  const list=[...products].sort((a,b)=>(!!a.sold-!!b.sold)||((b.created||0)-(a.created||0)));
-  $('products').innerHTML=list.map(p=>`<article class="card ${p.sold?'soldc':''}" onclick="openProduct('${esc(p.key)}')">${(p.thumb||p.photo)?`<img src="${p.thumb||p.photo}" alt="${esc(p.name)}">`:'<div class="noimg">Vivyaa Designer</div>'}<h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div><p class="muted">${shipTxt(p)}</p>${p.sold?'<b style="color:#a33">SOLD OUT</b>':'<span class="muted">Tap to see photos &amp; sizes</span>'}</article>`).join('')||'<p>No products added yet.</p>';
+  const list=[...products].sort((a,b)=>(isSold(a)-isSold(b))||((b.created||0)-(a.created||0)));
+  $('products').innerHTML=list.map(p=>`<article class="card ${isSold(p)?'soldc':''}" onclick="openProduct('${esc(p.key)}')">${(p.thumb||p.photo)?`<img src="${p.thumb||p.photo}" alt="${esc(p.name)}">`:'<div class="noimg">Vivyaa Designer</div>'}<h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div><p class="muted">${shipTxt(p)}</p>${isSold(p)?'<b style="color:#a33">SOLD OUT</b>':'<span class="muted">Tap to see photos &amp; sizes</span>'}</article>`).join('')||'<p>No products added yet.</p>';
   renderAdmin();
 }
 function setSlides(arr){
@@ -151,18 +163,54 @@ function renderSizes(){
     const table=(cols.length||hasNote)?`<label>Size details</label><div class="tw"><table class="szt"><tr><th>Size</th>${cols.map(([k,l])=>`<th>${l}</th>`).join('')}${hasNote?'<th>Details</th>':''}</tr>${sz.map((s,i)=>`<tr class="${curSize===i?'on':''} ${s.out?'out':''}" ${s.out?'':`onclick="pickSize(${i})"`}><td><b>${esc(s.n)}</b></td>${cols.map(([k])=>`<td>${esc(s[k]||'-')}</td>`).join('')}${hasNote?`<td>${esc(s.note||s.d||'')}</td>`:''}</tr>`).join('')}</table></div>`:'';
     $('sizeBox').innerHTML=`<label>Select size *</label><div>${sz.map((s,i)=>`<button type="button" class="sz ${curSize===i?'on':''}" ${s.out?'disabled':''} onclick="pickSize(${i})">${esc(s.n)}</button>`).join('')}</div>${table}`;
   }
-  $('orderNowBtn').classList.toggle('hidden',!!cur.sold);
-  $('soldMsg').classList.toggle('hidden',!cur.sold);
+  $('orderNowBtn').classList.toggle('hidden',isSold(cur));
+  $('soldMsg').classList.toggle('hidden',!isSold(cur));
 }
 function pickSize(i){curSize=i;renderSizes()}
 function startOrder(){
-  if(!cur||cur.sold)return;
+  if(!cur||isSold(cur))return;
   const sz=sizesOf(cur);
   if(sz.length&&curSize==null){alert('Please select a size.');return}
-  selected=cur;selSize=sz.length?sz[curSize].n:'Free size';pending=null;
-  $('chosen').innerHTML=`<b>${esc(cur.name)}</b> · ${esc(cur.id||cur.key)}<br>Size: <b>${esc(selSize)}</b><br>Price ₹${eff(cur)}${dsc(cur)?` (MRP ₹${esc(cur.price)}, ${dsc(cur)}% off)`:''} + Shipping ₹${esc(cur.shipping||0)} = <b>Total ₹${tot(cur)}</b>`;
+  selected=cur;selSize=sz.length?sz[curSize].n:'Free size';pending=null;gift=null;
+  $('gcCode').value='';$('gcMsg').textContent='';$('gcBtn').textContent='Apply';
+  renderChosen();
   $('paymentStep').classList.add('hidden');
   hideAll();$('checkout').classList.remove('hidden');window.scrollTo(0,0);
+}
+
+function renderChosen(){
+  const p=selected,sub=tot(p),g=gift?Math.min(Number(gift.amount),sub):0;
+  $('chosen').innerHTML=`<b>${esc(p.name)}</b> · ${esc(p.id||p.key)}<br>Size: <b>${esc(selSize)}</b><br>Price ₹${eff(p)}${dsc(p)?` (MRP ₹${esc(p.price)}, ${dsc(p)}% off)`:''} + Shipping ₹${esc(p.shipping||0)}${gift?` − Gift card ₹${g}`:''} = <b>Total ₹${pay()}</b>`;
+}
+// ===== Gift card (customer) =====
+function normGift(s){
+  let c=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(c.length===14&&c.indexOf('VG')===0)c='VG-'+c.slice(2,6)+'-'+c.slice(6,10)+'-'+c.slice(10);
+  return c;
+}
+function giftBtn(){gift?removeGift():applyGift()}
+function removeGift(){
+  gift=null;$('gcCode').value='';$('gcMsg').textContent='Gift card removed.';$('gcBtn').textContent='Apply';
+  renderChosen();
+  if(!$('paymentStep').classList.contains('hidden'))$('paymentStep').classList.add('hidden');
+}
+async function applyGift(){
+  if(!ready||!selected)return;
+  const code=normGift($('gcCode').value),m=$('gcMsg');
+  if(!code){m.textContent='Please enter the gift card code.';return}
+  m.textContent='Checking gift card...';
+  try{
+    const s=await db.ref('giftcards/'+code).once('value');
+    if(!s.exists()){m.textContent='Invalid gift card code.';return}
+    const g=s.val();
+    if(g.used){m.textContent='This gift card has already been used.';return}
+    if(Date.now()>g.expires){m.textContent='This gift card has expired.';return}
+    gift={code,amount:Number(g.amount),expires:g.expires};
+    $('gcCode').value=code;$('gcBtn').textContent='Remove';
+    renderChosen();
+    m.textContent='✔ Gift card applied: ₹'+gift.amount+' off.'+(gift.amount>tot(selected)?' (Gift card is for one-time use; the extra balance is not carried forward.)':'');
+    if(!$('paymentStep').classList.contains('hidden'))$('paymentStep').classList.add('hidden');
+  }catch(err){m.textContent='Could not check the gift card. Please try again.'}
 }
 
 // ===== PIN code auto fill =====
@@ -189,19 +237,26 @@ $('orderForm').elements['pin'].addEventListener('input',e=>pinLookup(e.target.va
 $('orderForm').onsubmit=e=>{
   e.preventDefault();
   if(!selected){alert('Please select the product again.');return}
+  const live=products.find(x=>x.key===selected.key);
+  if(!live||isSold(live)){alert('Sorry, this product has just been sold out.');showStore();return}
   pending=Object.fromEntries(new FormData(e.target).entries());
-  const amt=tot(selected);
-  $('payAmt').textContent='₹'+amt;
+  const free=pay()===0;
+  $('payAmt').textContent=free?'₹0 (covered by gift card)':'₹'+pay();
+  $('upiPart').classList.toggle('hidden',free);
+  $('freeMsg').classList.toggle('hidden',!free);
+  $('paidBtn').textContent=free?'Place order':'I have paid - Submit order';
   $('upiIdTxt').textContent=CONFIG.upiId;
-  upiLink='upi://pay?'+upiQuery();
   $('qr').innerHTML='';
-  try{new QRCode($('qr'),{text:upiLink,width:180,height:180})}catch(x){}
+  if(!free){
+    upiLink='upi://pay?'+upiQuery();
+    try{new QRCode($('qr'),{text:upiLink,width:180,height:180})}catch(x){}
+  }
   $('utr').value='';
   $('paymentStep').classList.remove('hidden');
   $('paymentStep').scrollIntoView({behavior:'smooth',block:'start'});
 };
 function upiQuery(){
-  return `pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.shopName)}&am=${tot(selected).toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+(selected.id||selected.key))}`;
+  return `pa=${encodeURIComponent(CONFIG.upiId)}&pn=${encodeURIComponent(CONFIG.shopName)}&am=${pay().toFixed(2)}&cu=INR&tn=${encodeURIComponent('Order '+(selected.id||selected.key))}`;
 }
 function payWith(app){
   if(!selected)return;
@@ -222,31 +277,46 @@ function addressText(){
   const a=['house','building','street','area','landmark','city','taluk','district','state'].map(k=>(pending[k]||'').trim()).filter(Boolean).join(', ');
   return a+' - '+pending.pin;
 }
-function submitPayment(){
-  const utr=$('utr').value.trim();
-  if(!/^[A-Za-z0-9]{8,30}$/.test(utr)){alert('Please enter the UPI transaction ID (UTR) shown in your payment app after paying.');return}
+async function submitPayment(){
   if(!pending||!selected)return;
-  const btn=$('paidBtn');btn.disabled=true;btn.textContent='Please wait...';
-  const now=Date.now(),id='ORD-'+now;
-  const o={id,ts:now,date:new Date().toLocaleString(),product:selected.name,code:selected.id||selected.key,size:selSize,price:eff(selected),mrp:Number(selected.price),discount:dsc(selected),shipping:Number(selected.shipping||0),total:tot(selected),customer:pending.name,mobile:pending.mobile,address:addressText(),paymentMethod:'UPI',paymentRef:utr,status:'Payment details received - verify'};
-  db.ref('orders/'+id).set(o).then(()=>{
-    btn.disabled=false;btn.textContent='I have paid - Submit order';
+  const free=pay()===0,btn=$('paidBtn'),label=free?'Place order':'I have paid - Submit order';
+  const utr=free?'GIFTCARD':$('utr').value.trim();
+  if(!free&&!/^[A-Za-z0-9]{8,30}$/.test(utr)){alert('Please enter the UPI transaction ID (UTR) shown in your payment app after paying.');return}
+  const live=products.find(x=>x.key===selected.key);
+  if(!live||isSold(live)){alert('Sorry, this product has just been sold out.');showStore();return}
+  btn.disabled=true;btn.textContent='Please wait...';
+  const p=selected,g=gift,sub=tot(p),now=Date.now(),id='ORD-'+now;
+  try{
+    if(g){
+      const r=await db.ref('giftcards/'+g.code+'/used').transaction(cur=>cur===true?undefined:true);
+      if(!r.committed){
+        alert('Sorry, this gift card has just been used or has expired. Please remove it and continue.');
+        gift=null;$('gcCode').value='';$('gcBtn').textContent='Apply';$('gcMsg').textContent='';renderChosen();
+        $('paymentStep').classList.add('hidden');
+        return;
+      }
+    }
+    const o={id,ts:now,date:new Date().toLocaleString(),product:p.name,code:p.id||p.key,size:selSize,price:eff(p),mrp:Number(p.price),discount:dsc(p),shipping:Number(p.shipping||0),subtotal:sub,total:pay(),customer:pending.name,mobile:pending.mobile,address:addressText(),paymentMethod:free?'Gift card':'UPI',paymentRef:utr,status:free?'Gift card used - no payment needed':'Payment details received - verify'};
+    if(g){o.giftCode=g.code;o.giftValue=g.amount}
+    await db.ref('orders/'+id).set(o);
+    db.ref('products/'+p.key+'/soldBy').set(id).catch(()=>{});
+    if(g){db.ref('giftcards/'+g.code+'/usedOrder').set(id).catch(()=>{});db.ref('giftcards/'+g.code+'/usedAt').set(now).catch(()=>{})}
     showSuccess(o);
     $('orderForm').reset();$('pinMsg').textContent='';$('paymentStep').classList.add('hidden');
-    pending=null;selected=null;
-  }).catch(()=>{
-    btn.disabled=false;btn.textContent='I have paid - Submit order';
-    alert('Order could not be saved. Please check your internet and try again. If you have already paid, do not pay again.');
-  });
+    $('gcMsg').textContent='';$('gcBtn').textContent='Apply';
+    pending=null;selected=null;gift=null;
+  }catch(err){
+    alert(g?'Order could not be saved. If your gift card shows as used, please contact us with the gift card code. If you already paid, do not pay again.':'Order could not be saved. Please check your internet and try again. If you have already paid, do not pay again.');
+  }finally{btn.disabled=false;btn.textContent=label}
 }
 function showSuccess(o){
   hideAll();$('success').classList.remove('hidden');window.scrollTo(0,0);
   $('sName').textContent=o.customer;
-  $('sInfo').innerHTML=`Order ID: <b>${esc(o.id)}</b><br>${esc(o.product)} · Size: ${esc(o.size)}<br>Amount: <b>₹${esc(o.total)}</b>`;
+  $('sInfo').innerHTML=`Order ID: <b>${esc(o.id)}</b><br>${esc(o.product)} · Size: ${esc(o.size)}<br>${o.giftCode?`<br>Gift card applied: ₹${esc(Math.min(o.giftValue,o.subtotal))}`:''}<br>Amount paid: <b>₹${esc(o.total)}</b>`;
   const w=String(CONFIG.shopWhatsApp||'').replace(/\D/g,'');
   const b=$('sWa');
   if(w){
-    const t=`Hello ${CONFIG.shopName}, I have placed an order.\nOrder ID: ${o.id}\nProduct: ${o.product} (${o.code})\nSize: ${o.size}\nAmount paid: ₹${o.total}\nUPI Ref: ${o.paymentRef}`;
+    const t=`Hello ${CONFIG.shopName}, I have placed an order.\nOrder ID: ${o.id}\nProduct: ${o.product} (${o.code})\nSize: ${o.size}\nAmount paid: ₹${o.total}${o.giftCode?'\nGift card: '+o.giftCode:''}\nRef: ${o.paymentRef}`;
     b.href='https://wa.me/'+w+'?text='+encodeURIComponent(t);b.classList.remove('hidden');
   }else b.classList.add('hidden');
 }
@@ -264,7 +334,7 @@ function doLogin(){
     .catch(()=>{$('lerr').textContent='Wrong email or password.'});
 }
 function doLogout(){auth.signOut().then(showStore)}
-function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage')}
+function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage');$('giftTab').classList.toggle('hidden',t!=='gift')}
 function waNum(m){m=String(m).replace(/\D/g,'');return m.length===10?'91'+m:m}
 function waMsg(o){
   return `Hello ${o.customer}, thank you for ordering from ${CONFIG.shopName}! 🙏\n\nYour payment of ₹${o.total} is confirmed.\n\nOrder ID: ${o.id}\nProduct: ${o.product} (${o.code})\nSize: ${o.size}\nDelivery address: ${o.address}\n\nYour order will be delivered in 5-7 days.\nThank you for shopping with us!`;
@@ -277,18 +347,26 @@ function smsCustomer(key){
 }
 function renderAdmin(){
   if(!isAdmin)return;
-  $('orders').innerHTML=orders.map(x=>`<div class="order"><b>${esc(x.product)}</b> (${esc(x.code)}) · Size: <b>${esc(x.size||'-')}</b><p>Order: ${esc(x.id)} · ${esc(x.date)}</p><p><b>Amount to receive: ₹${esc(x.total!=null?x.total:x.price)}</b> (Price ₹${esc(x.price)}${x.discount?' after '+esc(x.discount)+'% discount, MRP ₹'+esc(x.mrp):''} + Shipping ₹${esc(x.shipping||0)})</p><p><b>Customer:</b> ${esc(x.customer)} · ${esc(x.mobile)}</p><p><b>Address:</b> ${esc(x.address)}</p><p><b>UPI Ref (UTR):</b> ${esc(x.paymentRef||'-')}</p><p><b>Status:</b> ${x.confirmed?'✔ Payment confirmed':esc(x.status)}</p>${x.confirmed?`<button onclick="waCustomer('${esc(x.key)}')">WhatsApp customer</button> <button class="outline" onclick="smsCustomer('${esc(x.key)}')">SMS customer</button> `:`<button onclick="confirmOrder('${esc(x.key)}')">✔ Payment received - Confirm</button> `}<button class="outline" onclick="delOrder('${esc(x.key)}')">Delete order</button></div>`).join('')||'<p>No orders yet.</p>';
-  $('adminProducts').innerHTML=products.map(p=>`<div class="order">${(p.thumb||p.photo)?`<img src="${p.thumb||p.photo}" alt="">`:''}<b>${esc(p.name)}</b> · ${esc(p.id||p.key)}<br>${priceHTML(p)} + ₹${esc(p.shipping||0)} shipping · ${p.sold?'<b style="color:#a33">SOLD OUT</b>':'Available'}<div style="margin:8px 0">${sizesOf(p).map((s,i)=>`<button class="outline" style="padding:6px 10px;margin:2px" onclick="toggleSize('${esc(p.key)}',${i},${!s.out})">${esc(s.n)}: ${s.out?'Out of stock':'In stock'}</button>`).join('')}</div><button onclick="editProduct('${esc(p.key)}')">✎ Edit</button> <button onclick="toggleSold('${esc(p.key)}',${!p.sold})">${p.sold?'Make Available':'Mark SOLD OUT'}</button> <button class="outline" onclick="delProduct('${esc(p.key)}')">Delete</button><div style="clear:both"></div></div>`).join('');
+  $('orders').innerHTML=orders.map(x=>`<div class="order"><b>${esc(x.product)}</b> (${esc(x.code)}) · Size: <b>${esc(x.size||'-')}</b><p>Order: ${esc(x.id)} · ${esc(x.date)}</p><p><b>Amount to receive: ₹${esc(x.total!=null?x.total:x.price)}</b> (Price ₹${esc(x.price)}${x.discount?' after '+esc(x.discount)+'% discount, MRP ₹'+esc(x.mrp):''} + Shipping ₹${esc(x.shipping||0)}${x.giftCode?' − Gift card ₹'+esc(Math.min(x.giftValue,x.subtotal))+' ['+esc(x.giftCode)+']':''})</p><p><b>Customer:</b> ${esc(x.customer)} · ${esc(x.mobile)}</p><p><b>Address:</b> ${esc(x.address)}</p><p><b>UPI Ref (UTR):</b> ${esc(x.paymentRef||'-')}</p><p><b>Status:</b> ${x.confirmed?'✔ Payment confirmed':esc(x.status)}</p>${x.confirmed?`<button onclick="waCustomer('${esc(x.key)}')">WhatsApp customer</button> <button class="outline" onclick="smsCustomer('${esc(x.key)}')">SMS customer</button> `:`<button onclick="confirmOrder('${esc(x.key)}')">✔ Payment received - Confirm</button> `}<button class="outline" onclick="delOrder('${esc(x.key)}')">Delete order</button></div>`).join('')||'<p>No orders yet.</p>';
+  $('adminProducts').innerHTML=products.map(p=>`<div class="order">${(p.thumb||p.photo)?`<img src="${p.thumb||p.photo}" alt="">`:''}<b>${esc(p.name)}</b> · ${esc(p.id||p.key)}<br>${priceHTML(p)} + ₹${esc(p.shipping||0)} shipping · ${isSold(p)?'<b style="color:#a33">SOLD OUT</b>':'Available'}<div style="margin:8px 0">${sizesOf(p).map((s,i)=>`<button class="outline" style="padding:6px 10px;margin:2px" onclick="toggleSize('${esc(p.key)}',${i},${!s.out})">${esc(s.n)}: ${s.out?'Out of stock':'In stock'}</button>`).join('')}</div><button onclick="editProduct('${esc(p.key)}')">✎ Edit</button> <button onclick="toggleSold('${esc(p.key)}',${!isSold(p)})">${isSold(p)?'Make Available':'Mark SOLD OUT'}</button> <button class="outline" onclick="delProduct('${esc(p.key)}')">Delete</button><div style="clear:both"></div></div>`).join('');
 }
 function confirmOrder(key){
   const o=orders.find(x=>x.key===key);if(!o)return;
-  if(!confirm('Have you received the full amount of ₹'+(o.total!=null?o.total:o.price)+' in your UPI app?'))return;
+  const t=Number(o.total!=null?o.total:o.price);
+  const q=t===0?'This order is fully covered by a gift card. Confirm the order?':'Have you received the full amount of ₹'+t+' in your UPI app?';
+  if(!confirm(q))return;
   db.ref('orders/'+key).update({confirmed:true,status:'Payment confirmed'});
-  const p=products.find(x=>(x.id||x.key)===o.code);
-  if(p&&!p.sold&&confirm('Also mark this product as SOLD OUT?'))db.ref('products/'+p.key).update({sold:true});
 }
-function delOrder(key){if(confirm('Delete this order?'))db.ref('orders/'+key).remove()}
-function toggleSold(key,v){db.ref('products/'+key).update({sold:v})}
+function delOrder(key){
+  const o=orders.find(x=>x.key===key);
+  if(!confirm('Delete this order?'))return;
+  db.ref('orders/'+key).remove();
+  if(o){
+    const p=products.find(x=>x.soldBy===o.id);
+    if(p&&confirm('Make the product "'+p.name+'" available again on the website?'))db.ref('products/'+p.key).update({sold:false,soldBy:null});
+  }
+}
+function toggleSold(key,v){db.ref('products/'+key).update(v?{sold:true}:{sold:false,soldBy:null})}
 function toggleSize(key,i,v){db.ref('products/'+key+'/sizes/'+i+'/out').set(v)}
 function delProduct(key){
   if(!confirm('Delete this product?'))return;
@@ -304,6 +382,40 @@ function addSizeRow(s){
   $('sizeRows').appendChild(r);
 }
 function addStdSizes(){['S','M','L','XL','XXL'].forEach(n=>addSizeRow({n}))}
+// ===== Gift cards (admin) =====
+function genGiftCode(){
+  const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(12);
+  crypto.getRandomValues(r);
+  const s=[...r].map(x=>A[x%32]).join('');
+  return 'VG-'+s.slice(0,4)+'-'+s.slice(4,8)+'-'+s.slice(8);
+}
+const gStatus=g=>g.used?'used':(Date.now()>g.expires?'expired':'active');
+function renderGifts(){
+  if(!isAdmin)return;
+  $('giftList').innerHTML=gifts.map(g=>{
+    const st=gStatus(g),o=orders.find(x=>x.giftCode===g.code);
+    const badge=st==='active'?'<b style="color:#2e9e5b">Active</b> ('+Math.max(0,Math.ceil((g.expires-Date.now())/DAY))+' days left)':st==='used'?'<b style="color:#a33">Used</b>'+(o?' by '+esc(o.customer)+' ('+esc(o.id)+')':(g.usedOrder?' ('+esc(g.usedOrder)+')':'')):'<b style="color:#888">Expired</b>';
+    return `<div class="order"><div style="font-family:monospace;font-size:18px;letter-spacing:1px"><b>${esc(g.code)}</b></div>₹${esc(g.amount)}${g.note?' · '+esc(g.note):''}<br><span class="muted">Created ${fmtD(g.created)} · Valid till ${fmtD(g.expires)}</span><br>${badge}<div style="margin-top:8px">${st==='active'?`<button onclick="copyGift('${esc(g.key)}')">Copy code</button> <button onclick="shareGift('${esc(g.key)}')">Share on WhatsApp</button> `:''}${st==='used'&&!o?`<button class="outline" onclick="resetGift('${esc(g.key)}')">Make available again</button> `:''}<button class="outline" onclick="delGift('${esc(g.key)}')">Delete</button></div></div>`;
+  }).join('')||'<p>No gift cards yet.</p>';
+}
+function giftText(g){
+  return `🎁 ${CONFIG.shopName} Gift Card\nCode: ${g.code}\nValue: ₹${g.amount}\nValid till: ${fmtD(g.expires)}\n\nEnter this code in the "Gift card" box on the Delivery Details page while ordering. One-time use only.\n${location.origin+location.pathname}`;
+}
+function copyGift(key){const g=gifts.find(x=>x.key===key);if(g&&navigator.clipboard)navigator.clipboard.writeText(g.code).then(()=>alert('Code copied')).catch(()=>{})}
+function shareGift(key){const g=gifts.find(x=>x.key===key);if(g)window.open('https://wa.me/?text='+encodeURIComponent(giftText(g)),'_blank')}
+function delGift(key){if(confirm('Delete this gift card? It will stop working immediately.'))db.ref('giftcards/'+key).remove()}
+function resetGift(key){if(confirm('Make this gift card usable again?'))db.ref('giftcards/'+key).update({used:false,usedOrder:null,usedAt:null})}
+$('giftForm').onsubmit=async e=>{
+  e.preventDefault();
+  const f=new FormData(e.target),amount=Math.round(Number(f.get('amount')||0));
+  if(amount<1){alert('Enter the gift card amount.');return}
+  const code=genGiftCode(),now=Date.now();
+  try{
+    await db.ref('giftcards/'+code).set({code,amount,note:String(f.get('note')||'').trim(),created:now,expires:now+60*DAY,used:false});
+    e.target.reset();
+    alert('Gift card created: '+code);
+  }catch(err){alert('Could not create the gift card. Are the Firebase rules published?')}
+};
 function shrink(file,max,q){
   return new Promise(res=>{
     const fr=new FileReader();
