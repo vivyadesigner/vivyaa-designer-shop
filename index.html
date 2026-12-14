@@ -68,6 +68,14 @@ footer .soc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-b
 .badge.new{background:var(--ink);color:var(--gold2)}.badge.off{left:auto;right:10px}
 .chip{display:inline-block;background:var(--cream);color:var(--goldd);border:1px solid var(--line);border-radius:20px;padding:1px 10px;font-size:12px;margin-left:4px}
 @media(max-width:600px){header{flex-wrap:wrap;justify-content:center}.hnav{justify-content:center}.hbtn{padding:6px 14px!important;font-size:12px!important}.tiles{gap:8px}.tile .em{font-size:36px}.tile .tl span{letter-spacing:1.5px;font-size:10px}.tabs button{padding:8px 18px;font-size:12px}}
+.szcard{background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px}.szcard>b{flex:0 0 100%;font-family:'Cormorant Garamond',Georgia,serif;font-size:22px;color:var(--ink)}.srow .g small{display:block;font-size:11px;color:#8a7a58;letter-spacing:.5px;margin-bottom:2px}
+.rate{color:#c8941a;font-size:13px;margin-top:2px}.rate small{color:#8a7a58}.stars{color:#e3a91b;letter-spacing:2px}
+.reviews{margin-top:48px;border-top:1px solid var(--line);padding-top:10px}
+.revsum{display:flex;align-items:center;justify-content:center;gap:12px;margin:6px 0 18px}.revsum .big{font:600 46px 'Cormorant Garamond',Georgia,serif;line-height:1}
+.rev{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:10px 0}.rev .rh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.rev .rh small{color:#8a7a58;margin-left:auto}.rev p{margin:8px 0 6px;white-space:pre-line}
+.rp{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rp img{width:88px;height:88px;object-fit:cover;border-radius:10px;cursor:zoom-in;border:1px solid var(--line)}
+.starpick{margin:2px 0 12px}.starpick button{background:none;color:#cfc6b0;border:0;box-shadow:none;font-size:34px;line-height:1;padding:0 3px}.starpick button.on{color:#e3a91b}.starpick button:hover{box-shadow:none;transform:scale(1.15)}
+.srow .g.hidden{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.bn{font-size:21px;letter-spacing:5px}.hlogo{width:170px;height:165px}.panel{padding:16px}}
 </style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button></div></header>
@@ -77,10 +85,13 @@ footer .soc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-b
 
 <section id="detail" class="panel wide hidden"><button class="outline" onclick="showStore()" style="margin-bottom:18px">&larr; Back to collection</button>
 <div class="dgrid"><div><div class="sliderwrap"><div id="slider" class="slider"></div><button class="nav prev" onclick="slide(-1)">&lsaquo;</button><button class="nav next" onclick="slide(1)">&rsaquo;</button></div><div id="dots" class="dots"></div></div>
-<div class="dinfo"><span class="eyebrow" id="dCat" style="text-align:left">Vivyaa Designer</span><h2 id="dName"></h2><div class="dprice" id="dPrice"></div><p id="dDetails" class="ddet"></p>
+<div class="dinfo"><span class="eyebrow" id="dCat" style="text-align:left">Vivyaa Designer</span><h2 id="dName"></h2><div id="dRate" class="rate"></div><div class="dprice" id="dPrice"></div><p id="dDetails" class="ddet"></p>
 <div id="sizeBox"></div><p id="soldMsg" class="sold-note hidden">SOLD OUT</p>
 <button id="orderNowBtn" class="btn-lg" onclick="startOrder()">Order Now</button>
-<ul class="perks"><li>Delivery in 5-7 days</li><li>Easy UPI payment</li></ul></div></div></section>
+<ul class="perks"><li>Delivery in 5-7 days</li><li>Easy UPI payment</li></ul></div></div>
+<div id="reviews" class="reviews"><div class="sec"><span class="eyebrow">What customers say</span><h2>Customer Reviews</h2><i class="orn"></i></div><div id="revSummary"></div><div id="revList"></div>
+<div style="text-align:center;margin:18px 0"><button class="outline" id="revBtn" onclick="toggleRevForm()">&#9733; Write a review</button></div>
+<div id="revForm" class="panel hidden" style="max-width:560px;margin:0 auto"><h3>Write a review</h3><label>Your rating *</label><div id="starPick" class="starpick"></div><label>Your name *</label><input id="rvName" maxlength="60" placeholder="Your name"><label>Your review</label><textarea id="rvText" rows="3" maxlength="1000" placeholder="Tell us about the product, fit and quality"></textarea><label>Photos (optional, up to 3)</label><div id="rvGrid" class="pgrid"></div><input id="rvPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('rvPick').click()">+ Add photos</button><p id="rvInfo" class="muted"></p><button type="button" id="rvSubmit" onclick="submitReview()">Submit review</button> <button type="button" class="outline" onclick="toggleRevForm()">Cancel</button></div></div></section>
 
 <section id="checkout" class="panel hidden"><button class="outline" onclick="openProduct(cur&&cur.key)">← Back</button><h2>Delivery Details</h2><div id="chosen"></div>
 <form id="orderForm"><label>Gift card code (optional)</label><div style="display:flex;gap:6px"><input id="gcCode" placeholder="VG-XXXX-XXXX-XXXX" autocomplete="off" style="margin:0"><button type="button" id="gcBtn" onclick="giftBtn()" style="flex:0 0 auto">Apply</button></div><p id="gcMsg" class="muted" style="margin:6px 0 14px"></p><label>Customer Name *</label><input name="name" required><label>Mobile Number *</label><input name="mobile" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"><label>PIN Code * (state, district &amp; taluk fill automatically)</label><input name="pin" required pattern="[0-9]{6}" maxlength="6" inputmode="numeric"><p id="pinMsg" class="muted" style="margin:-6px 0 10px"></p><label>State *</label><input name="state" required><label>District *</label><input name="district" required><label>Taluk</label><input name="taluk"><label>Village / Town / City *</label><input name="city" required><label>House / Flat / Door Number *</label><input name="house" required><label>Building / Apartment</label><input name="building"><label>Street / Road *</label><input name="street" required><label>Area / Locality *</label><input name="area" required list="areas"><datalist id="areas"></datalist><label>Landmark</label><input name="landmark"><button type="submit">Continue to Payment</button></form>
@@ -104,7 +115,7 @@ footer .soc{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-b
 <div id="ordersTab"><h3>Customer Orders</h3><div id="orders"></div></div>
 <div id="giftTab" class="hidden"><h3>Generate Gift Card</h3><form id="giftForm"><label>Gift card amount (₹)</label><input name="amount" type="number" min="1" required><label>Note (optional, e.g. name of the person)</label><input name="note"><button>Generate gift card</button></form><p class="muted">Valid for 60 days from today. Can be used only once. If the product costs less than the gift card, the extra amount is not carried forward.</p><h3>All Gift Cards</h3><div id="giftList"></div></div>
 <div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code</label><input name="code" placeholder="VD-001"><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
-<label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button>
+<label>Size note (optional)</label><input name="sizeNote" placeholder="e.g. All measurements are in inches"><label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button> <button type="button" class="outline" onclick="addKidsSizes()">+ Kids age sizes (1-12 Years)</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="addBtn">Add Product</button> <button type="button" id="cancelEdit" class="outline hidden" onclick="cancelEdit()">Cancel edit</button></form><h3>Existing Products</h3><div id="adminProducts"></div></div></section>
 </main>
@@ -143,13 +154,15 @@ const shipTxt=p=>Number(p.shipping||0)>0?'+ ₹'+esc(p.shipping)+' shipping':'Fr
 const sizesOf=p=>!p||!p.sizes?[]:(Array.isArray(p.sizes)?p.sizes:Object.values(p.sizes)).filter(Boolean);
 let editKey=null,products=[],orders=[],cur=null,curSize=null,selected=null,selSize='',pending=null,isAdmin=false,upiLink='',db=null,auth=null;
 const photoCache={};
-const SZF=[['bust','Bust'],['waist','Waist'],['hip','Hip'],['shoulder','Shoulder'],['length','Length'],['sleeve','Sleeve']];
+let starsMap={},revRef=null,revList=[],revPhotos=[],revStars=0;
+const SZF=[['age','Age','5-6 Years'],['height','Height','110 cm'],['chest','Chest','26 in'],['bust','Bust','32 in'],['waist','Waist','24 in'],['hip','Hip','30 in'],['shoulder','Shoulder','11 in'],['length','Length','24 in'],['sleeve','Sleeve','12 in']];
 const ready=!!(CONFIG.firebase.apiKey&&CONFIG.firebase.databaseURL);
 
 if(ready){
   $('products').innerHTML='<div class="grid"><div class="skel"></div><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
   firebase.initializeApp(CONFIG.firebase);
   db=firebase.database();auth=firebase.auth();
+  db.ref('stars').on('value',s=>{starsMap=s.val()||{};render();if(cur&&!$('detail').classList.contains('hidden'))setRate()},()=>{});
   db.ref('products').on('value',s=>{
     const v=s.val()||{};
     products=Object.keys(v).map(k=>Object.assign({key:k},v[k]));
@@ -157,7 +170,7 @@ if(ready){
     if(cur){const n=products.find(x=>x.key===cur.key);if(n){cur=n;if(!$('detail').classList.contains('hidden'))renderSizes()}}
   },()=>{$('products').innerHTML='<p>Could not load products. Please refresh.</p>'});
   auth.onAuthStateChanged(u=>{
-    isAdmin=!!u;
+    isAdmin=!!u;renderReviews();
     if(u){
       db.ref('giftcards').on('value',s=>{
         const v=s.val()||{};
@@ -180,7 +193,7 @@ if(ready){
 }
 
 // ===== Navigation =====
-function hideAll(){['storeTop','store','detail','checkout','success','admin','login'].forEach(x=>$(x).classList.add('hidden'))}
+function hideAll(){if(revRef){revRef.off();revRef=null};['storeTop','store','detail','checkout','success','admin','login'].forEach(x=>$(x).classList.add('hidden'))}
 function showStore(){hideAll();$('storeTop').classList.remove('hidden');$('store').classList.remove('hidden');window.scrollTo(0,0)}
 
 // ===== Store =====
@@ -193,7 +206,7 @@ function goCat(k,scroll){
 }
 function card(p,i){
   const sold=isSold(p),src=p.thumb||p.photo,isNew=!sold&&p.created&&(Date.now()-p.created)<10*DAY;
-  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}</div><div class="cb"><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div><p class="ship">${shipTxt(p)}</p></div></article>`;
+  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}</div><div class="cb"><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div>${ratingHTML(p.key)}<p class="ship">${shipTxt(p)}</p></div></article>`;
 }
 function render(){
   const sorted=[...products].sort((a,b)=>(isSold(a)-isSold(b))||((b.created||0)-(a.created||0)));
@@ -225,6 +238,87 @@ function setSlides(arr){
   $('dots').innerHTML=arr.length>1?arr.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
   document.querySelectorAll('.nav').forEach(b=>b.style.display=arr.length>1?'block':'none');
 }
+
+// ===== Reviews =====
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function ratingOf(k){
+  const v=Object.values(starsMap[k]||{}).map(Number).filter(x=>x>=1&&x<=5);
+  return {n:v.length,avg:v.length?v.reduce((a,b)=>a+b,0)/v.length:0};
+}
+function ratingHTML(k){const r=ratingOf(k);return r.n?`<div class="rate">★ ${r.avg.toFixed(1)} <small>(${r.n})</small></div>`:''}
+function setRate(){
+  if(!cur)return;
+  const r=ratingOf(cur.key);
+  $('dRate').innerHTML=r.n?`<span class="stars">${starStr(Math.round(r.avg))}</span> <b>${r.avg.toFixed(1)}</b> <small>(${r.n} review${r.n>1?'s':''})</small>`:'';
+}
+function startReviews(key){
+  revList=[];revPhotos=[];revStars=0;
+  $('revForm').classList.add('hidden');$('revBtn').classList.remove('hidden');
+  $('rvName').value='';$('rvText').value='';
+  renderStarPick();renderRvGrid();renderReviews();
+  if(!ready)return;
+  revRef=db.ref('reviews/'+key);
+  revRef.on('value',s=>{
+    const v=s.val()||{};
+    revList=Object.keys(v).map(k=>Object.assign({id:k},v[k])).sort((a,b)=>(b.ts||0)-(a.ts||0));
+    renderReviews();
+  },()=>{revList=[];renderReviews()});
+}
+function renderReviews(){
+  if(!$('revList'))return;
+  const n=revList.length,avg=n?revList.reduce((a,r)=>a+Number(r.stars||0),0)/n:0;
+  $('revSummary').innerHTML=n?`<div class="revsum"><span class="big">${avg.toFixed(1)}</span><div><div class="stars">${starStr(Math.round(avg))}</div><small class="muted">${n} review${n>1?'s':''}</small></div></div>`:'<p class="muted" style="text-align:center">No reviews yet. Be the first to review this design!</p>';
+  $('revList').innerHTML=revList.map(r=>{
+    const ph=r.photos?(Array.isArray(r.photos)?r.photos:Object.values(r.photos)):[];
+    return `<div class="rev"><div class="rh"><b>${esc(r.name)}</b><span class="stars">${starStr(Math.max(0,Math.min(5,Number(r.stars)||0)))}</span><small>${fmtD(r.ts)}</small></div>${r.text?`<p>${esc(r.text)}</p>`:''}${ph.length?`<div class="rp">${ph.map(u=>`<img src="${u}" alt="Review photo" onclick="zoomImg(this.src)">`).join('')}</div>`:''}${isAdmin?`<button class="outline" onclick="delReview('${esc(r.id)}')">Delete review</button>`:''}</div>`;
+  }).join('');
+  if(cur&&n){$('dRate').innerHTML=`<span class="stars">${starStr(Math.round(avg))}</span> <b>${avg.toFixed(1)}</b> <small>(${n} review${n>1?'s':''})</small>`}
+}
+function renderStarPick(){$('starPick').innerHTML=[1,2,3,4,5].map(n=>`<button type="button" class="${n<=revStars?'on':''}" onclick="setStars(${n})">★</button>`).join('')}
+function setStars(n){revStars=n;renderStarPick()}
+function toggleRevForm(){
+  const f=$('revForm'),open=f.classList.contains('hidden');
+  f.classList.toggle('hidden',!open);$('revBtn').classList.toggle('hidden',open);
+  if(open)f.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function renderRvGrid(){$('rvGrid').innerHTML=revPhotos.map((x,i)=>`<div class="pitem"><img src="${x}" alt=""><div class="pb"><button type="button" class="outline" onclick="rvDel(${i})">✕</button></div></div>`).join('')}
+function rvDel(i){revPhotos.splice(i,1);renderRvGrid()}
+$('rvPick').addEventListener('change',async e=>{
+  const files=[...e.target.files];e.target.value='';
+  const room=3-revPhotos.length;
+  if(files.length>room)alert('You can add up to 3 photos.');
+  const use=files.slice(0,Math.max(0,room));
+  for(let i=0;i<use.length;i++){
+    $('rvInfo').textContent='Processing photo '+(i+1)+' of '+use.length+'...';
+    const u=await shrink(use[i],800,0.72);
+    if(u){revPhotos.push(u);renderRvGrid()}
+  }
+  $('rvInfo').textContent='';
+});
+async function submitReview(){
+  if(!cur||!ready)return;
+  const name=$('rvName').value.trim(),text=$('rvText').value.trim();
+  if(!revStars){alert('Please select the star rating.');return}
+  if(!name){alert('Please enter your name.');return}
+  const btn=$('rvSubmit'),key=cur.key,id='R'+Date.now()+Math.floor(Math.random()*1000);
+  btn.disabled=true;btn.textContent='Submitting...';
+  const o={name,stars:revStars,ts:Date.now()};
+  if(text)o.text=text;
+  if(revPhotos.length)o.photos=[...revPhotos];
+  try{
+    await db.ref('reviews/'+key+'/'+id).set(o);
+    await db.ref('stars/'+key+'/'+id).set(revStars);
+    revPhotos=[];revStars=0;$('rvName').value='';$('rvText').value='';
+    renderStarPick();renderRvGrid();
+    $('revForm').classList.add('hidden');$('revBtn').classList.remove('hidden');
+    alert('Thank you for your review!');
+  }catch(err){alert('Could not submit the review. Please try again.')}
+  finally{btn.disabled=false;btn.textContent='Submit review'}
+}
+function delReview(id){
+  if(!cur||!confirm('Delete this review?'))return;
+  db.ref('reviews/'+cur.key+'/'+id).remove();db.ref('stars/'+cur.key+'/'+id).remove();
+}
 function zoomImg(src){$('lb').innerHTML='<img src="'+src+'" alt="">';$('lb').classList.add('on')}
 function slide(d){const s=$('slider');s.scrollBy({left:d*s.clientWidth,behavior:'smooth'})}
 $('slider').addEventListener('scroll',()=>{
@@ -237,6 +331,7 @@ function openProduct(key){
   hideAll();$('detail').classList.remove('hidden');window.scrollTo(0,0);
   $('dName').textContent=p.name;
   $('dCat').textContent='Vivyaa Designer'+(p.cat?' · '+catLabel(p.cat):'');
+  setRate();startReviews(p.key);
   $('dPrice').innerHTML=`${priceHTML(p)} <span class="muted">${shipTxt(p)}</span>`;
   $('dDetails').textContent=p.details||'';
   setSlides([p.thumb||p.photo].filter(Boolean));
@@ -253,8 +348,11 @@ function renderSizes(){
   if(!sz.length){$('sizeBox').innerHTML=''}
   else{
     const cols=SZF.filter(([k])=>sz.some(s=>s[k])),hasNote=sz.some(s=>s.note||s.d);
-    const table=(cols.length||hasNote)?`<label>Size details</label><div class="tw"><table class="szt"><tr><th>Size</th>${cols.map(([k,l])=>`<th>${l}</th>`).join('')}${hasNote?'<th>Details</th>':''}</tr>${sz.map((s,i)=>`<tr class="${curSize===i?'on':''} ${s.out?'out':''}" ${s.out?'':`onclick="pickSize(${i})"`}><td><b>${esc(s.n)}</b></td>${cols.map(([k])=>`<td>${esc(s[k]||'-')}</td>`).join('')}${hasNote?`<td>${esc(s.note||s.d||'')}</td>`:''}</tr>`).join('')}</table></div>`:'';
-    $('sizeBox').innerHTML=`<label>Select size *</label><div>${sz.map((s,i)=>`<button type="button" class="sz ${curSize===i?'on':''}" ${s.out?'disabled':''} onclick="pickSize(${i})">${esc(s.n)}</button>`).join('')}</div>${table}`;
+    const tbl=(cols.length||hasNote)?`<div class="tw"><table class="szt"><tr><th>Size</th>${cols.map(([k,l])=>`<th>${l}</th>`).join('')}${hasNote?'<th>Details</th>':''}</tr>${sz.map((s,i)=>`<tr class="${curSize===i?'on':''} ${s.out?'out':''}" ${s.out?'':`onclick="pickSize(${i})"`}><td><b>${esc(s.n)}</b></td>${cols.map(([k])=>`<td>${esc(s[k]||'-')}</td>`).join('')}${hasNote?`<td>${esc(s.note||s.d||'')}</td>`:''}</tr>`).join('')}</table></div>`:'';
+    const s0=curSize!=null?sz[curSize]:null;
+    const detail=s0?`<div class="szcard"><b>Size ${esc(s0.n)}</b>${SZF.filter(([k])=>s0[k]).map(([k,l])=>`<span>${l}: <b>${esc(s0[k])}</b></span>`).join('')}${(s0.note||s0.d)?`<span>${esc(s0.note||s0.d)}</span>`:''}</div>`:'<p class="muted" style="margin:8px 0 0">Tap a size to see its details.</p>';
+    const note=cur.sizeNote?`<p class="muted" style="margin:0 0 8px">${esc(cur.sizeNote)}</p>`:'';
+    $('sizeBox').innerHTML=`<label>Select size *</label><div>${sz.map((s,i)=>`<button type="button" class="sz ${curSize===i?'on':''}" ${s.out?'disabled':''} onclick="pickSize(${i})">${esc(s.n)}</button>`).join('')}</div>${detail}${tbl?`<label style="margin-top:16px">Size chart</label>${note}${tbl}`:''}`;
   }
   $('orderNowBtn').classList.toggle('hidden',isSold(cur));
   $('soldMsg').classList.toggle('hidden',!isSold(cur));
@@ -468,12 +566,14 @@ function delProduct(key){
 function addSizeRow(s){
   s=s||{};
   const r=document.createElement('div');r.className='srow';
-  r.innerHTML='<div style="display:flex;gap:6px"><input class="sn" placeholder="Size name (S / M / 38 / Free)"><button type="button" class="outline" onclick="this.closest(\'.srow\').remove()">✕</button></div><div class="g">'+SZF.map(([k,l])=>'<input data-k="'+k+'" placeholder="'+l+' (e.g. 36 in)">').join('')+'</div><input data-k="note" placeholder="Other details (optional)" style="margin-top:6px">';
+  const has=SZF.some(([k])=>s[k]);
+  r.innerHTML='<div style="display:flex;gap:6px"><input class="sn" placeholder="Size name (S / M / 5-6 Years)"><button type="button" class="outline" onclick="this.closest(\'.srow\').remove()">✕</button></div><input data-k="note" placeholder="Details (example: Chest 26 in, Length 24 in)" style="margin-top:6px"><button type="button" class="outline" style="padding:6px 12px;font-size:12px;margin-top:6px" onclick="var g=this.nextElementSibling;g.classList.toggle(\'hidden\');this.textContent=g.classList.contains(\'hidden\')?\'+ More measurements (optional)\':\'- Hide measurements\'">'+(has?'- Hide measurements':'+ More measurements (optional)')+'</button><div class="g'+(has?'':' hidden')+'">'+SZF.map(([k,l,ph])=>'<div><small>'+l+'</small><input data-k="'+k+'" placeholder="e.g. '+ph+'"></div>').join('')+'</div>';
   r.querySelector('.sn').value=s.n||'';
   SZF.forEach(([k])=>{r.querySelector('[data-k="'+k+'"]').value=s[k]||''});
   r.querySelector('[data-k="note"]').value=s.note||s.d||'';
   $('sizeRows').appendChild(r);
 }
+function addKidsSizes(){['1-2 Years','2-3 Years','3-4 Years','4-5 Years','5-6 Years','6-7 Years','7-8 Years','8-9 Years','9-10 Years','10-11 Years','11-12 Years'].forEach(n=>addSizeRow({n,age:n}))}
 function addStdSizes(){['S','M','L','XL','XXL'].forEach(n=>addSizeRow({n}))}
 // ===== Gift cards (admin) =====
 function genGiftCode(){
@@ -578,7 +678,7 @@ function editProduct(key){
   resetFormUI();editKey=key;tab('manage');
   const f=$('productForm').elements;
   f['name'].value=p.name||'';f['code'].value=p.id||key;f['code'].readOnly=true;f['cat'].value=p.cat||'';
-  f['price'].value=p.price;f['discount'].value=dsc(p);f['shipping'].value=p.shipping||0;f['details'].value=p.details||'';
+  f['price'].value=p.price;f['discount'].value=dsc(p);f['shipping'].value=p.shipping||0;f['details'].value=p.details||'';f['sizeNote'].value=p.sizeNote||'';
   sizesOf(p).forEach(s=>addSizeRow(s));
   $('formTitle').textContent='Edit Product: '+(p.name||'');
   $('addBtn').textContent='Save Changes';
@@ -618,7 +718,7 @@ $('productForm').onsubmit=async e=>{
     const thumb=photos.length?await shrinkSrc(photos[0],760,0.8):'';
     if(photos.length)await db.ref('photos/'+key).set(photos);else await db.ref('photos/'+key).remove();
     delete photoCache[key];
-    const data={id:code,name:f.get('name'),price:Number(f.get('price')),discount,shipping:Number(f.get('shipping')||0),details:f.get('details')||'',cat:f.get('cat')||'',sizes,thumb};
+    const data={id:code,name:f.get('name'),price:Number(f.get('price')),discount,shipping:Number(f.get('shipping')||0),details:f.get('details')||'',cat:f.get('cat')||'',sizeNote:String(f.get('sizeNote')||'').trim(),sizes,thumb};
     if(editing){
       await db.ref('products/'+key).update(data);
       alert('Changes saved.');
