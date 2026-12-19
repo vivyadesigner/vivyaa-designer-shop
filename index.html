@@ -124,16 +124,43 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 .cal-d.green{background:#dff3e4;color:#1f7a43;border:1px solid #b9e2c4}.cal-d.green.sel{background:#2e8b57;color:#fff;border-color:#2e8b57}
 .cal-d.red{background:#f8d9d9;color:#a33;border:1px solid #efb9b9}.cal-d.dis{background:#f4efe3;color:#c3b89b}
 .callegend{display:flex;gap:18px;justify-content:center;font-size:12px;color:#6b5a38;margin-top:10px}.callegend .lg{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}.lg.green{background:#b9e2c4}.lg.red{background:#efb9b9}
+
+.wmk{position:absolute;right:9px;bottom:9px;width:19%;max-width:62px;aspect-ratio:1;background:var(--mark) no-repeat center/contain;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 2px #0008);z-index:4}.nowm .wmk{display:none}
+.pimg{position:relative;overflow:hidden}
+.cacts{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:8px;z-index:6}
+.cact{width:36px;height:36px;border-radius:50%;padding:0;background:#fffffff0;color:#6b5a38;border:1px solid var(--line);box-shadow:0 2px 8px #0003;font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center}.cact:hover{transform:none;box-shadow:0 2px 8px #0003}.cact.on{color:#d1344c}
+.ph .badge.off{left:10px;right:auto;top:auto;bottom:10px}
+.dacts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.dacts .outline.on{color:#d1344c;border-color:#d1344c}
+#favN{font-size:11px}
+#viewer{position:fixed;inset:0;background:rgba(8,6,4,.985);z-index:300;display:flex;align-items:center;justify-content:center}#viewer.hidden{display:none}
+.vtrack{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.vtrack::-webkit-scrollbar{display:none}
+.vslide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always}
+.vw{position:relative;display:inline-block;line-height:0}.vw img{max-width:96vw;max-height:90vh;width:auto;height:auto;object-fit:contain;border-radius:6px;touch-action:pan-x pinch-zoom;display:block}
+.vclose{position:absolute;top:14px;right:14px;z-index:5;width:44px;height:44px;border-radius:50%;padding:0;background:#ffffff22;color:#fff;border:1px solid #ffffff44;font-size:20px;box-shadow:none}
+.vnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;padding:0;background:#ffffff22;color:#fff;border:1px solid #ffffff44;font-size:28px;display:flex;align-items:center;justify-content:center;box-shadow:none}.vnav:hover{transform:translateY(-50%);box-shadow:none}.vprev{left:12px}.vnext{right:12px}
+.vcount{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-size:14px;letter-spacing:2px;z-index:5}
+.cptoggle{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:560px;margin:22px auto;padding:14px 22px;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px #3b2e1c12;border-radius:14px;font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:600;letter-spacing:.5px;text-transform:none;text-align:left}.cptoggle:hover{transform:none}
+.cptoggle .chev{font-style:normal;font-size:20px;color:var(--goldd);transition:transform .3s}.cptoggle[aria-expanded=true] .chev{transform:rotate(180deg)}
+.tabs.sub{margin-top:-14px}.tabs.sub button{padding:7px 18px;font-size:12px}
+.dtl{display:flex;align-items:center;justify-content:space-between;width:100%;margin:8px 0 2px;padding:8px 14px;background:#fff;color:#7a5718;border:1px solid var(--line);box-shadow:none;border-radius:10px;font-size:12px;letter-spacing:1.5px}.dtl:hover{transform:none;box-shadow:none}.dtl i{font-style:normal;transition:transform .25s}.dtl[aria-expanded=true] i{transform:rotate(180deg)}
+.dtlbox{font-size:13px;color:#6b5a38;line-height:1.55;padding:8px 4px}
+.colmsg{font-size:13px;font-weight:600;margin:4px 0;line-height:1.4}.colmsg.yes{color:#1f7a43}.colmsg.no{color:#a33}
+.pcard2 .pimg{aspect-ratio:4/5;background:var(--cream);cursor:pointer}.pcard2 .pimg img{width:100%;height:100%;object-fit:cover;display:block}
+.cpgrid{grid-template-columns:1fr}@media(min-width:521px){.cpgrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:900px){.cpgrid{grid-template-columns:repeat(3,1fr)}}
+.ppgrid .pimg{aspect-ratio:4/5;border-radius:12px;background:var(--cream)}.ppgrid .pimg img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}.ppgrid .pimg:first-child:nth-last-child(n+2){grid-column:1/-1;max-height:640px}
+.logoprev{background:#2a2218;padding:14px;border-radius:12px;display:inline-block;margin:6px 0 10px}.logoprev img{max-height:90px;display:block}
+.wainfo{font-size:13px;background:#faf6ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.empty{grid-column:1/-1;text-align:center;color:#8a7a58;padding:30px 10px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.bn{font-size:21px;letter-spacing:5px}.hlogo{width:170px;height:165px}.panel{padding:16px}}
-</style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button><button class="hbtn hidden" id="hCust" onclick="goCust()">Customize</button></div></header>
+</style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button><button class="hbtn hidden" id="hCust" onclick="goCust()">Customize</button><button class="hbtn" id="hFav" onclick="openFav()">&#9825; Favourites <span id="favN"></span></button></div></header>
 <div id="storeTop"><section class="hero"><div class="hlogo"></div><h1>Designer Wear for Every Occasion</h1><p>Where Style Meets Your Imagination</p><button class="cta" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">Shop the Collection</button></section><div class="trust"><span>Girls · Boys · Kids</span><span>Easy UPI Payment</span><span>Delivery in 5-7 Days</span></div></div>
 <main class="wrap">
 <section id="store"><div id="catTabs" class="tabs"></div><div id="catTiles" class="tiles hidden"></div><div id="custWrap" class="hidden"><div id="custList" class="cposts"></div></div><div id="newWrap" class="hidden"><div class="sec"><span class="eyebrow">Just In</span><h2>New Arrivals</h2><i class="orn"></i></div><div id="newRow" class="hrow"></div></div><div id="products"></div></section>
 
 <section id="detail" class="panel wide hidden"><button class="outline" onclick="showStore()" style="margin-bottom:18px">&larr; Back to collection</button>
-<div class="dgrid"><div><div class="sliderwrap"><div id="slider" class="slider"></div><button class="nav prev" onclick="slide(-1)">&lsaquo;</button><button class="nav next" onclick="slide(1)">&rsaquo;</button></div><div id="dots" class="dots"></div></div>
-<div class="dinfo"><span class="eyebrow" id="dCat" style="text-align:left">Vivyaa Designer</span><h2 id="dName"></h2><div id="dRate" class="rate"></div><div class="dprice" id="dPrice"></div><p id="dDetails" class="ddet"></p>
+<div class="dgrid"><div><div class="sliderwrap wm"><div id="slider" class="slider"></div><i class="wmk"></i><button class="nav prev" onclick="slide(-1)">&lsaquo;</button><button class="nav next" onclick="slide(1)">&rsaquo;</button></div><div id="dots" class="dots"></div></div>
+<div class="dinfo"><span class="eyebrow" id="dCat" style="text-align:left">Vivyaa Designer</span><h2 id="dName"></h2><div id="dRate" class="rate"></div><div class="dprice" id="dPrice"></div><div class="dacts"><button type="button" class="outline" id="dFav" onclick="toggleFav(cur&&cur.key)">&#9825; Save to favourites</button><button type="button" class="outline" onclick="shareProduct(cur&&cur.key)">&#10548; Share</button></div><p id="dDetails" class="ddet"></p>
 <div id="sizeBox"></div><p id="soldMsg" class="sold-note hidden">SOLD OUT</p>
 <button id="orderNowBtn" class="btn-lg" onclick="startOrder()">Order Now</button>
 <ul class="perks"><li>Delivery in 5-7 days</li><li>Easy UPI payment</li></ul></div></div>
@@ -157,8 +184,9 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <h2>Thank you, <span id="sName"></span>!</h2><p><b>Your payment details have been received and your order is placed.</b></p><p id="sInfo"></p><p>Your order will be delivered in <b>5-7 days</b>. We will send you a confirmation message on WhatsApp / SMS.</p>
 <a id="sWa" class="btnlink hidden" target="_blank">Send order details on WhatsApp</a><br><button onclick="showStore()">Back to Home</button></section>
 
-<section id="custPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="cpwrap"><div id="cpArt" class="cpart"></div><span class="eyebrow">Vivyaa Designer</span><h1 id="cpTitle"></h1><i class="orn"></i><div id="cpGrid" class="cpgrid"></div><div id="cpMoreBox" style="text-align:center;margin-bottom:20px"></div><div class="cnote"><p id="cpN1"></p><p id="cpN2" class="kn"></p></div></div></section>
-<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><p id="ppDetails" class="muted" style="white-space:pre-line"></p><div id="ppGrid" class="ppgrid"></div><div id="ppMore" style="text-align:center;margin:14px 0"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
+<section id="custPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="cpwrap"><div id="cpArt" class="cpart"></div><span class="eyebrow">Vivyaa Designer</span><h1 id="cpTitle"></h1><i class="orn"></i><button type="button" id="cpToggle" class="cptoggle" onclick="toggleCpSection()" aria-expanded="false"><span>Customize Products</span><i class="chev">▾</i></button><div id="cpSection" class="hidden"><div id="cpTabs" class="tabs"></div><div id="cpSubTabs" class="tabs sub hidden"></div><div id="cpGrid" class="cpgrid"></div><div id="cpMoreBox" style="text-align:center;margin-bottom:20px"></div></div><div class="cnote"><p id="cpN1"></p><p id="cpN2" class="kn"></p></div></div></section>
+<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><button type="button" id="ppDtlBtn" class="dtl" aria-expanded="false" onclick="togglePpDtl()" style="max-width:420px;margin:10px auto">DETAILS <i>▾</i></button><div id="ppDetails" class="dtlbox hidden" style="max-width:420px;margin:0 auto 10px;text-align:left"></div><div id="ppGrid" class="ppgrid"></div><div id="ppMore" style="text-align:center;margin:14px 0"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
+<section id="favPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="sec"><span class="eyebrow">Saved by you</span><h2>My Favourites</h2><i class="orn"></i></div><div id="favGrid" class="grid"></div></section>
 <section id="bkPage" class="hidden"><button class="outline" id="bkBack" onclick="bkBackClick()">← Back</button><div class="cpwrap" style="max-width:520px">
 <div id="bkStep1"><span class="eyebrow">Vivyaa Designer</span><h1>Choose your date</h1><i class="orn"></i>
 <div id="bkSummary" class="panel" style="text-align:left;margin:16px 0"></div>
@@ -180,32 +208,41 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
 <div id="ordersTab"><h3>Customer Orders</h3><div id="orders"></div></div>
 <div id="giftTab" class="hidden"><h3>Generate Gift Card</h3><form id="giftForm"><label>Gift card amount (₹)</label><input name="amount" type="number" min="1" required><label>Note (optional, e.g. name of the person)</label><input name="note"><button>Generate gift card</button></form><p class="muted">Valid for 60 days from today. Can be used only once. If the product costs less than the gift card, the extra amount is not carried forward.</p><h3>All Gift Cards</h3><div id="giftList"></div></div>
-<div id="custTab" class="hidden"><h3>1. Poster &amp; booking settings</h3>
+<div id="custTab" class="hidden"><h3>Website logo &amp; watermark</h3>
+<form id="logoForm"><label>Logo (shown in the header, banner and footer, and as the watermark on product photos). Use a PNG with a transparent background.</label><div id="logoBox"></div><input id="logoPick" type="file" accept="image/*" style="display:none"><button type="button" class="outline" onclick="document.getElementById('logoPick').click()">+ Choose new logo</button> <button type="button" class="outline" onclick="logoReset()">Use original logo</button><label style="margin-top:12px">Show the logo watermark on product photos</label><select name="wm"><option value="1">Yes</option><option value="0">No</option></select><button id="logoSave">Save logo settings</button></form>
+<h3 style="margin-top:30px">1. Poster &amp; booking settings</h3>
 <form id="csForm"><label>Headline (top of the Customize page)</label><input name="title" placeholder="Customize your outfit just the way you want">
 <label>Poster image (optional). If you add none, the built-in black and gold poster is shown.</label><div id="csCoverBox"></div><input id="csCoverPick" type="file" accept="image/*" style="display:none"><button type="button" class="outline" onclick="document.getElementById('csCoverPick').click()">+ Choose poster image</button><p id="csInfo" class="muted" style="margin:6px 0 10px"></p>
 <label>Note (English), shown with the price</label><textarea name="note1" rows="2">Note: Price is for the basic design only. Embroidery charges are extra, based on your requirements and design.😊</textarea>
 <label>Note (Kannada)</label><textarea name="note2" rows="2">ಗಮನಿಸಿ: ಬೆಲೆಯು ಬೇಸಿಕ್ ವಿನ್ಯಾಸಕ್ಕೆ ಮಾತ್ರ. ನಿಮ್ಮ ಅಗತ್ಯ ಮತ್ತು ವಿನ್ಯಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಎಂಬ್ರಾಯ್ಡರಿ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ. 😊</textarea>
 <label>Button text on every product</label><input name="btn" value="Customize your design">
+<label>Message when the same colour is available</label><input name="colYes" maxlength="150">
+<label>Message when the same colour is not available</label><input name="colNo" maxlength="250">
 <label>Bookings allowed per date</label><input name="cap" type="number" min="1" value="1">
-<label>Earliest booking date: how many days from today?</label><input name="minDays" type="number" min="0" value="2">
+<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers can book dates up to 100 days from today.</p>
 <label>Shop WhatsApp number (used by the CONTINUE TO WHATSAPP button)</label><input name="wa" inputmode="numeric" placeholder="9876543210">
 <button id="csSave">Save settings</button></form>
 <h3 id="cpFormTitle" style="margin-top:30px">2. Add product</h3>
 <form id="cpForm"><label>Product name *</label><input name="t" maxlength="100" placeholder="Product name">
+<label>Product code * (must be unique)</label><input name="code" maxlength="40" placeholder="CP-001">
+<label>Category *</label><select name="cat" id="cpCatSel" onchange="cpCatChange()"><option value="">Select category</option><option value="boys">Boys</option><option value="girls">Girls</option><option value="kids">Kids</option></select>
+<div id="cpSubBox" class="hidden"><label>Kids sub-category *</label><select name="sub"><option value="">Select</option><option value="girlbaby">Girl Baby</option><option value="boybaby">Boy Baby</option></select></div>
+<label>Same colour availability (shown after the customer picks an age)</label><select name="colour"><option value="yes">Same Colour Available</option><option value="no">Same Colour Not Available</option></select>
 <label>Details (optional)</label><textarea name="d" rows="2" maxlength="300"></textarea>
 <label>Ages and prices (customers tap an age to see its price)</label><div id="apAges"></div><button type="button" class="outline" onclick="addAgeRow()">+ Add age</button> <button type="button" class="outline" onclick="addStdAges()">+ Standard ages (0-11 Months to 11-12 Years)</button>
 <label style="margin-top:14px">Price (only if this product has no ages)</label><input name="p" maxlength="30" placeholder="Example: 1200">
 <label>Product photos (add as many as you want)</label><div id="cpGridA" class="pgrid"></div><input id="cpPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('cpPick').click()">+ Add photos</button><p id="cpHelp" class="muted" style="margin:6px 0 0"></p><p id="cpInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="cpSave">Add product</button> <button type="button" id="cpCancel" class="outline hidden" onclick="apReset()">Cancel edit</button></form>
 <h3 style="margin-top:30px">Your Customize products</h3><div id="cpAdminList"></div><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
-<h3 style="margin-top:30px">3. Bookings</h3><div id="bkAdminList"></div>
+<h3 style="margin-top:30px">3. Bookings</h3><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="false"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList" class="hidden"></div>
 <h3 style="margin-top:30px">4. Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
-<div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code</label><input name="code" placeholder="VD-001"><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
+<div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code * (must be unique)</label><input name="code" placeholder="VD-001" required><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
 <label>Size note (optional)</label><input name="sizeNote" placeholder="e.g. All measurements are in inches"><label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button> <button type="button" class="outline" onclick="addKidsSizes()">+ Kids age sizes (1-12 Years)</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="addBtn">Add Product</button> <button type="button" id="cancelEdit" class="outline hidden" onclick="cancelEdit()">Cancel edit</button></form><h3>Existing Products</h3><div id="adminProducts"></div></div></section>
 </main>
 <footer><div class="lm"></div><span class="bn">VIVYAA</span><p>Where Style Meets Your Imagination</p><div class="soc"><a href="https://www.instagram.com/vivyaa_designer" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/share/1FbDDFY6P5/" target="_blank" rel="noopener">Facebook</a><a href="https://youtube.com/@vivyaa_designer" target="_blank" rel="noopener">YouTube</a></div><small>&copy; Vivyaa Designer</small></footer><div id="lb" onclick="this.classList.remove('on')"></div>
+<div id="viewer" class="hidden" role="dialog" aria-modal="true"><button type="button" class="vclose" onclick="closeViewer()" aria-label="Close">&#10005;</button><button type="button" class="vnav vprev" onclick="vStep(-1)" aria-label="Previous">&#8249;</button><div id="vTrack" class="vtrack"></div><button type="button" class="vnav vnext" onclick="vStep(1)" aria-label="Next">&#8250;</button><div id="vCount" class="vcount"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -240,6 +277,7 @@ const shipTxt=p=>Number(p.shipping||0)>0?'+ ₹'+esc(p.shipping)+' shipping':'Fr
 const sizesOf=p=>!p||!p.sizes?[]:(Array.isArray(p.sizes)?p.sizes:Object.values(p.sizes)).filter(Boolean);
 let editKey=null,products=[],orders=[],cur=null,curSize=null,selected=null,selSize='',pending=null,isAdmin=false,upiLink='',db=null,auth=null;
 const photoCache={};
+let slideImgs=[];
 let starsMap={},revRef=null,revList=[],revPhotos=[],revStars=0;
 const SZF=[['age','Age','5-6 Years'],['height','Height','110 cm'],['chest','Chest','26 in'],['bust','Bust','32 in'],['waist','Waist','24 in'],['hip','Hip','30 in'],['shoulder','Shoulder','11 in'],['length','Length','24 in'],['sleeve','Sleeve','12 in']];
 const ready=!!(CONFIG.firebase.apiKey&&CONFIG.firebase.databaseURL);
@@ -250,6 +288,7 @@ if(ready){
   db=firebase.database();auth=firebase.auth();
   db.ref('csettings').on('value',s=>{cset=Object.assign({},CDEF,s.val()||{});renderCust();refreshCals()},()=>{});
   db.ref('cprods').orderByKey().limitToFirst(1).on('value',s=>{cpHas=s.exists();renderCust()},()=>{});
+  db.ref('site').on('value',s=>{site=s.val()||{};applyLogo()},()=>{});
   db.ref('cdates').on('value',s=>{cdates=s.val()||{};refreshCals()},()=>{});
   db.ref('cblocked').on('value',s=>{cblocked=s.val()||{};refreshCals()},()=>{});
   db.ref('stars').on('value',s=>{starsMap=s.val()||{};render();if(cur&&!$('detail').classList.contains('hidden'))setRate()},()=>{});
@@ -258,6 +297,7 @@ if(ready){
     products=Object.keys(v).map(k=>Object.assign({key:k},v[k]));
     render();
     if(cur){const n=products.find(x=>x.key===cur.key);if(n){cur=n;if(!$('detail').classList.contains('hidden'))renderSizes()}}
+    openFromHash();updFavN();
   },()=>{$('products').innerHTML='<p>Could not load products. Please refresh.</p>'});
   auth.onAuthStateChanged(u=>{
     isAdmin=!!u;renderReviews();
@@ -283,7 +323,7 @@ if(ready){
 }
 
 // ===== Navigation =====
-function hideAll(){if(revRef){revRef.off();revRef=null};['storeTop','store','detail','checkout','success','admin','login','custPage','cprodPage','bkPage'].forEach(x=>$(x).classList.add('hidden'))}
+function hideAll(){if(revRef){revRef.off();revRef=null};['storeTop','store','detail','checkout','success','admin','login','custPage','cprodPage','bkPage','favPage'].forEach(x=>$(x).classList.add('hidden'))}
 function showStore(){hideAll();$('storeTop').classList.remove('hidden');$('store').classList.remove('hidden');window.scrollTo(0,0)}
 
 // ===== Store =====
@@ -296,7 +336,7 @@ function goCat(k,scroll){
 }
 function card(p,i){
   const sold=isSold(p),src=p.thumb||p.photo,isNew=!sold&&p.created&&(Date.now()-p.created)<10*DAY;
-  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}</div><div class="cb"><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div>${ratingHTML(p.key)}<p class="ship">${shipTxt(p)}</p></div></article>`;
+  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph wm">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}${actHTML(p)}<i class="wmk"></i></div><div class="cb"><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div>${ratingHTML(p.key)}<p class="ship">${shipTxt(p)}</p></div></article>`;
 }
 function render(){
   const sorted=[...products].sort((a,b)=>(isSold(a)-isSold(b))||((b.created||0)-(a.created||0)));
@@ -320,10 +360,10 @@ function render(){
     if(rest.length)html+=`<div class="sec"><span class="eyebrow">More</span><h2>Collection</h2><i class="orn"></i></div><div class="grid">${rest.map((p,i)=>card(p,i)).join('')}</div>`;
   }
   $('products').innerHTML=html||`<p class="empty">${products.length?'No designs in this category yet.':'New designs arriving soon. Please visit again.'}</p>`;
-  renderCust();renderAdmin();
+  renderCust();updFavN();renderAdmin();
 }
 function setSlides(arr){
-  $('slider').innerHTML=arr.map((u,i)=>`<img src="${u}" alt="Photo ${i+1}" onclick="zoomImg(this.src)">`).join('')||'<div class="noimg" style="flex:0 0 100%">Vivyaa Designer</div>';
+  slideImgs=arr;$('slider').innerHTML=arr.map((u,i)=>`<img src="${u}" alt="Photo ${i+1}" onclick="openViewer(slideImgs,${i})">`).join('')||'<div class="noimg" style="flex:0 0 100%">Vivyaa Designer</div>';
   $('slider').scrollLeft=0;
   $('dots').innerHTML=arr.length>1?arr.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
   document.querySelectorAll('.nav').forEach(b=>b.style.display=arr.length>1?'block':'none');
@@ -430,15 +470,17 @@ function fixLink(v){
 }
 
 // ===== Customize poster: products with ages, date booking, advance payment =====
-const CDEF={title:'Customize your outfit just the way you want',cover:'',btn:'Customize your design',note1:'Note: Price is for the basic design only. Embroidery charges are extra, based on your requirements and design.😊',note2:'ಗಮನಿಸಿ: ಬೆಲೆಯು ಬೇಸಿಕ್ ವಿನ್ಯಾಸಕ್ಕೆ ಮಾತ್ರ. ನಿಮ್ಮ ಅಗತ್ಯ ಮತ್ತು ವಿನ್ಯಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಎಂಬ್ರಾಯ್ಡರಿ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ. 😊',cap:1,minDays:2,wa:''};
+const CDEF={title:'Customize your outfit just the way you want',cover:'',btn:'Customize your design',note1:'Note: Price is for the basic design only. Embroidery charges are extra, based on your requirements and design.😊',note2:'ಗಮನಿಸಿ: ಬೆಲೆಯು ಬೇಸಿಕ್ ವಿನ್ಯಾಸಕ್ಕೆ ಮಾತ್ರ. ನಿಮ್ಮ ಅಗತ್ಯ ಮತ್ತು ವಿನ್ಯಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಎಂಬ್ರಾಯ್ಡರಿ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ. 😊',cap:1,minDays:0,wa:'',colYes:'Same Colour Available',colNo:'Same Colour Not Available. If you would like a different colour, please continue.'};
 const ADV=500;
 let cset=Object.assign({},CDEF),cpHas=false,cpList=[],cpOldest='',cpHasMore=false,cpCur=null,ppItems=[],ppLast='',ppHasMore=false,cpSel={};
+let cpOpen=false,cpCat='all',cpSub='all',cpAuto=0,cpLoaded=false,cpDtl={},ppDtlOpen=false,site={},bkOpen=false,logoDraft='';
+const ICON0=(document.querySelector('link[rel=icon]')||{}).href||'';
 let cdates={},cblocked={},bkP=null,bkAge=null,bkDate='',bkCalSt=null,bkData=null,bkOrder=null;
 const agesOf=p=>!p||!p.ages?[]:(Array.isArray(p.ages)?p.ages:Object.values(p.ages)).filter(x=>x&&x.a);
 const numP=v=>{const n=Number(String(v==null?'':v).replace(/[^\d.]/g,''));return isFinite(n)?n:0};
 const cpPrice=v=>{v=String(v==null?'':v).trim();return v?(/^\d+(\.\d+)?$/.test(v)?'₹'+esc(v):esc(v)):''};
 const capOf=()=>Math.max(1,Math.floor(Number(cset.cap))||1);
-const minOf=()=>{const n=Number(cset.minDays);return isFinite(n)&&n>=0?Math.floor(n):2};
+const minOf=()=>{const n=Number(cset.minDays);return isFinite(n)&&n>=0?Math.floor(n):0};
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const iso=(y,m,d)=>y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
 const addDaysISO=n=>{const t=new Date();t.setDate(t.getDate()+n);return iso(t.getFullYear(),t.getMonth(),t.getDate())};
@@ -459,14 +501,35 @@ function openCust(){
   hideAll();$('custPage').classList.remove('hidden');window.scrollTo(0,0);
   $('cpArt').innerHTML=hoopSvg();$('cpTitle').textContent=cset.title||'';
   $('cpN1').textContent=cset.note1||'';$('cpN2').textContent=cset.note2||'';
-  cpList=[];cpOldest='';cpHasMore=false;cpCur=null;cpSel={};
-  $('cpGrid').innerHTML='<div class="skel" style="aspect-ratio:4/5"></div><div class="skel" style="aspect-ratio:4/5"></div>';
-  $('cpMoreBox').innerHTML='';
-  loadCprods(true);
+  cpList=[];cpOldest='';cpHasMore=false;cpCur=null;cpSel={};cpDtl={};cpLoaded=false;cpCat='all';cpSub='all';cpAuto=0;
+  setCpOpen(false);
 }
+function setCpOpen(v){
+  cpOpen=v;$('cpSection').classList.toggle('hidden',!v);$('cpToggle').setAttribute('aria-expanded',v?'true':'false');
+  if(v){
+    renderCpTabs();
+    if(!cpLoaded){cpLoaded=true;$('cpGrid').innerHTML='<div class="skel" style="aspect-ratio:4/5"></div>';$('cpMoreBox').innerHTML='';loadCprods(true)}
+    else renderCpGrid();
+  }
+}
+function toggleCpSection(){setCpOpen(!cpOpen)}
+const cpFiltered=()=>cpList.filter(p=>cpCat==='all'||(p.cat===cpCat&&(cpCat!=='kids'||cpSub==='all'||p.sub===cpSub)));
+const CP_SUB={girlbaby:'Girl Baby',boybaby:'Boy Baby'};
+const cpCatLabel=p=>{if(!p||!p.cat)return '';const b={boys:'Boys',girls:'Girls',kids:'Kids'}[p.cat]||'';return b+(p.cat==='kids'&&CP_SUB[p.sub]?' · '+CP_SUB[p.sub]:'')};
+function renderCpTabs(){
+  $('cpTabs').innerHTML=[['all','All'],['boys','Boys'],['girls','Girls'],['kids','Kids']].map(x=>`<button type="button" class="${cpCat===x[0]?'on':''}" onclick="setCpCat('${x[0]}')">${x[1]}</button>`).join('');
+  const sb=$('cpSubTabs');sb.classList.toggle('hidden',cpCat!=='kids');
+  sb.innerHTML=cpCat==='kids'?[['all','All Kids'],['girlbaby','Girl Baby'],['boybaby','Boy Baby']].map(x=>`<button type="button" class="${cpSub===x[0]?'on':''}" onclick="setCpSub('${x[0]}')">${x[1]}</button>`).join(''):'';
+}
+function cpFilterChanged(){
+  cpAuto=0;renderCpTabs();renderCpGrid();
+  if(cpHasMore&&cpFiltered().length<8&&cpCat!=='all')loadCprods(false);
+}
+function setCpCat(k){cpCat=k;cpSub='all';cpFilterChanged()}
+function setCpSub(k){cpSub=k;cpFilterChanged()}
 function backToCust(){
-  if(!cpList.length){openCust();return}
-  hideAll();$('custPage').classList.remove('hidden');window.scrollTo(0,0);cpCur=null;renderCpGrid();
+  hideAll();$('custPage').classList.remove('hidden');window.scrollTo(0,0);cpCur=null;
+  if(cpOpen)renderCpGrid();
 }
 function loadCprods(first){
   let q=db.ref('cprods').orderByKey();
@@ -477,43 +540,56 @@ function loadCprods(first){
     cpList=cpList.concat(items);
     if(items.length)cpOldest=items[items.length-1].id;
     cpHasMore=arr.length===(first?12:13);
+    if(cpHasMore&&cpCat!=='all'&&cpFiltered().length<8&&cpAuto++<8){loadCprods(false);return}
     renderCpGrid();
   }).catch(()=>{$('cpGrid').innerHTML='<p class="muted" style="grid-column:1/-1;text-align:center">Could not load the designs. Please refresh the page.</p>'});
 }
 function ctrlHTML(p){
-  const ages=agesOf(p),sel=cpSel[p.id],id=esc(p.id);
+  const ages=agesOf(p),sel=cpSel[p.id],id=esc(p.id),yes=p.colour!=='no';
+  const colMsg=`<div class="colmsg ${yes?'yes':'no'}">${esc(yes?(cset.colYes||CDEF.colYes):(cset.colNo||CDEF.colNo))}</div>`;
+  const note=`<div class="enote"><p>${esc(cset.note1||'')}</p><p class="kn">${esc(cset.note2||'')}</p></div>`;
   let h='';
   if(ages.length){
     h+='<div class="ages">'+ages.map((x,i)=>{const lock=sel!==undefined&&sel!==i;return `<button type="button" class="age ${sel===i?'on':''} ${lock?'lock':''}" ${lock?'disabled':''} onclick="pickAge('${id}',${i})">${lock?'🔒 ':''}${esc(x.a)}</button>`}).join('')+'</div>';
-    if(sel!==undefined&&ages[sel]){
-      h+=`<div class="pp">${cpPrice(ages[sel].p)}</div><div class="enote"><p>${esc(cset.note1||'')}</p><p class="kn">${esc(cset.note2||'')}</p></div><div class="pfrom">Tap the selected age again to change it.</div>`;
-    }else{
-      const m=Math.min(...ages.map(x=>numP(x.p)).filter(x=>x>0));
-      h+=`<div class="pfrom">${isFinite(m)?'From ₹'+m+' · ':''}Tap an age to see the price</div>`;
-    }
+    if(sel!==undefined&&ages[sel])h+=`<div class="pp">${cpPrice(ages[sel].p)}</div>${colMsg}${note}`;
+    else{const m=Math.min(...ages.map(x=>numP(x.p)).filter(x=>x>0));h+=`<div class="pfrom">${isFinite(m)?'From ₹'+m+' · ':''}Tap an age to see the price</div>`}
   }else{
     const pr=cpPrice(p.p);
-    if(pr)h+=`<div class="pp">${pr}</div>`;
-    if(pr&&(cset.note1||cset.note2))h+=`<div class="enote"><p>${esc(cset.note1||'')}</p><p class="kn">${esc(cset.note2||'')}</p></div>`;
+    if(pr)h+=`<div class="pp">${pr}</div>${colMsg}${note}`;
   }
   return h+`<button type="button" class="pbtn2" onclick="startBooking('${id}')">${esc(cset.btn||'Customize your design')}</button>`;
 }
+function dtlHTML(p){
+  return `${p.code?`<div>Product code: <b>${esc(p.code)}</b></div>`:''}${cpCatLabel(p)?`<div>Category: <b>${esc(cpCatLabel(p))}</b></div>`:''}${p.d?`<div style="white-space:pre-line;margin-top:4px">${esc(p.d)}</div>`:'<div class="muted">No more details.</div>'}`;
+}
+function toggleDtl(id){cpDtl[id]=!cpDtl[id];renderCpGrid()}
+function togglePpDtl(){
+  ppDtlOpen=!ppDtlOpen;
+  $('ppDetails').classList.toggle('hidden',!ppDtlOpen);$('ppDtlBtn').setAttribute('aria-expanded',ppDtlOpen?'true':'false');
+}
 function renderCpGrid(){
-  $('cpGrid').innerHTML=cpList.map(p=>`<div class="pcard2">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async" onclick="openCprod('${esc(p.id)}')">`:'<div class="noimg" style="aspect-ratio:4/5">VIVYAA</div>'}<div class="pb2"><h4 onclick="openCprod('${esc(p.id)}')" style="cursor:pointer">${esc(p.t)}</h4>${p.d?`<div class="pd">${esc(p.d)}</div>`:''}${ctrlHTML(p)}</div></div>`).join('')||'<p class="muted" style="grid-column:1/-1;text-align:center">New designs are coming soon.</p>';
-  $('cpMoreBox').innerHTML=cpHasMore?'<button class="outline" onclick="loadCprods(false)">Show more designs</button>':'';
+  const list=cpFiltered();
+  $('cpGrid').innerHTML=list.map(p=>{
+    const id=esc(p.id),open=!!cpDtl[p.id],cl=cpCatLabel(p);
+    return `<div class="pcard2"><div class="pimg wm" onclick="openCprod('${id}')">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}<i class="wmk"></i></div><div class="pb2"><h4 onclick="openCprod('${id}')" style="cursor:pointer">${esc(p.t)}</h4>${cl?`<span class="chip" style="margin:0">${esc(cl)}</span>`:''}<button type="button" class="dtl" aria-expanded="${open}" onclick="toggleDtl('${id}')">DETAILS <i>▾</i></button><div class="dtlbox ${open?'':'hidden'}">${dtlHTML(p)}</div>${ctrlHTML(p)}</div></div>`;
+  }).join('')||`<p class="muted" style="grid-column:1/-1;text-align:center">${cpList.length||cpHasMore?'No designs in this category yet.':'New designs are coming soon.'}</p>`;
+  $('cpMoreBox').innerHTML=cpHasMore?'<button class="outline" onclick="cpAuto=0;loadCprods(false)">Show more designs</button>':'';
 }
 function pickAge(id,i){
   if(cpSel[id]===i)delete cpSel[id];else cpSel[id]=i;
   if(cpCur&&cpCur.id===id&&!$('cprodPage').classList.contains('hidden'))renderPpCtrl();else renderCpGrid();
 }
 function renderPpCtrl(){if(cpCur)$('ppCtrl').innerHTML=ctrlHTML(cpCur)}
+const ppUrls=()=>ppItems.map(x=>x.u);
+const ppHTML=()=>ppItems.map((x,i)=>`<div class="pimg wm"><img src="${x.u}" alt="${esc(cpCur?cpCur.t:'')} ${i+1}" loading="lazy" decoding="async" onclick="openViewer(ppUrls(),${i})"><i class="wmk"></i></div>`).join('');
 function openCprod(id){
   const p=cpList.find(x=>x.id===id);if(!p)return;
   cpCur=p;hideAll();$('cprodPage').classList.remove('hidden');window.scrollTo(0,0);
-  $('ppTitle').textContent=p.t||'';$('ppDetails').textContent=p.d||'';
+  $('ppTitle').textContent=p.t||'';
+  ppDtlOpen=false;$('ppDetails').innerHTML=dtlHTML(p);$('ppDetails').classList.add('hidden');$('ppDtlBtn').setAttribute('aria-expanded','false');
   renderPpCtrl();
   ppItems=[];ppLast='';ppHasMore=false;
-  $('ppGrid').innerHTML=p.n?'<div class="skel" style="aspect-ratio:4/5;grid-column:1/-1"></div>':(p.cover?`<img src="${p.cover}" alt="" onclick="zoomImg(this.src)">`:'');
+  $('ppGrid').innerHTML=p.n?'<div class="skel" style="aspect-ratio:4/5;grid-column:1/-1"></div>':(p.cover?`<div class="pimg wm"><img src="${p.cover}" alt="" onclick="zoomImg(this.src)"><i class="wmk"></i></div>`:'');
   $('ppMore').innerHTML='';
   if(p.n)loadPphotos(true);
 }
@@ -528,7 +604,7 @@ function loadPphotos(first){
     ppItems=ppItems.concat(items);
     if(items.length)ppLast=items[items.length-1].k;
     ppHasMore=arr.length===(first?8:9);
-    $('ppGrid').innerHTML=ppItems.map((x,i)=>`<img src="${x.u}" alt="${esc(cpCur.t)} ${i+1}" loading="lazy" decoding="async" onclick="zoomImg(this.src)">`).join('');
+    $('ppGrid').innerHTML=ppHTML();
     $('ppMore').innerHTML=ppHasMore?'<button class="outline" onclick="loadPphotos(false)">Show more photos</button>':'';
   }).catch(()=>{if(cpCur&&cpCur.id===id)$('ppGrid').innerHTML=''});
 }
@@ -536,23 +612,24 @@ function loadPphotos(first){
 // ===== Calendar (shared by customer and admin) =====
 function calHTML(st,mode){
   const lead=new Date(st.y,st.m,1).getDay(),n=new Date(st.y,st.m+1,0).getDate(),cap=capOf();
-  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=addDaysISO(150);
+  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=addDaysISO(mode==='c'?100:150);
   let cells='';for(let i=0;i<lead;i++)cells+='<i></i>';
   for(let d=1;d<=n;d++){
     const k=iso(st.y,st.m,d),cnt=Number(cdates[k]||0),blk=!!cblocked[k],full=cnt>=cap;
-    let cls,click='';
+    let cls,click='',lab='';
     if(k<minD||k>maxD)cls='dis';
-    else if(blk||full){cls='red';if(mode==='a')click=` onclick="adToggle('${k}')"`}
+    else if(blk||full){cls='red';if(mode==='a')click=` onclick="adToggle('${k}')"`;lab=mode==='c'?(blk?'Closed':'Booked'):''}
     else{cls='green'+(mode==='c'&&bkDate===k?' sel':'');click=mode==='c'?` onclick="bkPick('${k}')"`:` onclick="adToggle('${k}')"`}
-    cells+=`<div class="cal-d ${cls}"${click}>${d}${mode==='a'&&(cnt||blk)?`<small>${blk?'🚫':cnt+'/'+cap}</small>`:''}</div>`;
+    cells+=`<div class="cal-d ${cls}"${click}>${d}${lab?`<small>${lab}</small>`:''}${mode==='a'&&(cnt||blk)?`<small>${blk?'🚫':cnt+'/'+cap}</small>`:''}</div>`;
   }
   return `<div class="calh"><button type="button" class="outline" onclick="calNav('${mode}',-1)">‹</button><b>${MN[st.m]} ${st.y}</b><button type="button" class="outline" onclick="calNav('${mode}',1)">›</button></div><div class="calg">${['S','M','T','W','T','F','S'].map(x=>`<span class="cal-w">${x}</span>`).join('')}${cells}</div>`;
 }
 function calNav(mode,dlt){
   const st=mode==='c'?bkCalSt:adCalSt;if(!st)return;
   let m=st.m+dlt,y=st.y;if(m<0){m=11;y--}if(m>11){m=0;y++}
-  const t=new Date(),cur=t.getFullYear()*12+t.getMonth(),want=y*12+m;
-  if(want<cur||want>cur+5)return;
+  const t=new Date(),cur=t.getFullYear()*12+t.getMonth(),mx=new Date();mx.setDate(mx.getDate()+(mode==='c'?100:150));
+  const want=y*12+m;
+  if(want<cur||want>mx.getFullYear()*12+mx.getMonth())return;
   st.y=y;st.m=m;if(mode==='c')renderBkCal();else renderAdCal();
 }
 function renderBkCal(){if(bkCalSt&&$('bkCal'))$('bkCal').innerHTML=calHTML(bkCalSt,'c')}
@@ -649,7 +726,9 @@ function openCustAdmin(){
   const f=$('csForm').elements;
   f['title'].value=cset.title||'';f['btn'].value=cset.btn||'Customize your design';f['note1'].value=cset.note1||'';f['note2'].value=cset.note2||'';
   f['cap'].value=capOf();f['minDays'].value=minOf();f['wa'].value=cset.wa||'';
+  f['colYes'].value=cset.colYes||CDEF.colYes;f['colNo'].value=cset.colNo||CDEF.colNo;
   csCover=cset.cover||'';renderCsCover();
+  logoDraft=site.logo||'';$('logoForm').elements['wm'].value=site.wm===false?'0':'1';renderLogoBox();
   if(!apEdit)apReset();
   if(!adCalSt){const t=new Date();adCalSt={y:t.getFullYear(),m:t.getMonth()}}
   renderAdCal();cpAdminReload();startAdminBookings();
@@ -666,14 +745,41 @@ $('csCoverPick').addEventListener('change',async e=>{
 $('csForm').onsubmit=async e=>{
   e.preventDefault();
   const f=new FormData(e.target),btn=$('csSave');
-  const cap=Math.max(1,Math.floor(Number(f.get('cap')))||1),md=Number(f.get('minDays')),minDays=isFinite(md)&&md>=0?Math.floor(md):2;
+  const cap=Math.max(1,Math.floor(Number(f.get('cap')))||1),md=Number(f.get('minDays')),minDays=isFinite(md)&&md>=0?Math.floor(md):0;
   btn.disabled=true;btn.textContent='Saving...';
   try{
-    await db.ref('csettings').set({title:String(f.get('title')||'').trim()||CDEF.title,cover:csCover||'',btn:String(f.get('btn')||'').trim()||CDEF.btn,note1:String(f.get('note1')||'').trim(),note2:String(f.get('note2')||'').trim(),cap,minDays,wa:waDigits(f.get('wa'))});
+    await db.ref('csettings').set({title:String(f.get('title')||'').trim()||CDEF.title,cover:csCover||'',btn:String(f.get('btn')||'').trim()||CDEF.btn,note1:String(f.get('note1')||'').trim(),note2:String(f.get('note2')||'').trim(),cap,minDays,wa:waDigits(f.get('wa')),colYes:String(f.get('colYes')||'').trim()||CDEF.colYes,colNo:String(f.get('colNo')||'').trim()||CDEF.colNo});
     alert('Settings saved.');
   }catch(err){alert('Could not save. Are you logged in and are the Firebase rules published?')}
   finally{btn.disabled=false;btn.textContent='Save settings'}
 };
+function shrinkPng(file,max){
+  return new Promise(res=>{
+    const fr=new FileReader();
+    fr.onload=()=>{const img=new Image();img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height));const cv=document.createElement('canvas');cv.width=Math.round(img.width*r);cv.height=Math.round(img.height*r);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);res(cv.toDataURL('image/png'))};img.onerror=()=>res('');img.src=fr.result};
+    fr.onerror=()=>res('');fr.readAsDataURL(file);
+  });
+}
+function renderLogoBox(){$('logoBox').innerHTML=logoDraft?`<div class="logoprev"><img src="${logoDraft}" alt="Logo"></div>`:'<p class="muted">Using the original logo.</p>'}
+$('logoPick').addEventListener('change',async e=>{
+  const fl=e.target.files[0];e.target.value='';if(!fl)return;
+  const u=await shrinkPng(fl,512);
+  if(u){logoDraft=u;renderLogoBox()}else alert('Could not read this image.');
+});
+function logoReset(){logoDraft='';renderLogoBox()}
+$('logoForm').onsubmit=async e=>{
+  e.preventDefault();
+  const btn=$('logoSave');btn.disabled=true;btn.textContent='Saving...';
+  try{await db.ref('site').set({logo:logoDraft||'',wm:$('logoForm').elements['wm'].value==='1'});alert('Logo settings saved.')}
+  catch(err){alert('Could not save. Are you logged in and are the Firebase rules published?')}
+  finally{btn.disabled=false;btn.textContent='Save logo settings'}
+};
+function applyLogo(){
+  const r=document.documentElement.style;
+  if(site.logo){const u='url('+site.logo+')';r.setProperty('--mark',u);r.setProperty('--full',u);const ic=document.querySelector('link[rel=icon]');if(ic)ic.href=site.logo}
+  else{r.removeProperty('--mark');r.removeProperty('--full');const ic=document.querySelector('link[rel=icon]');if(ic&&ICON0)ic.href=ICON0}
+  document.body.classList.toggle('nowm',site.wm===false);
+}
 function renderApGrid(){
   $('cpGridA').innerHTML=apPhotos.map((x,i)=>`<div class="pitem"><img src="${x.u}" alt="">${x===apCover||(!apCover&&i===0)?'<span class="cv">Cover</span>':''}<div class="pb"><button type="button" class="outline" onclick="apStar(${i})">★</button><button type="button" class="outline" onclick="apDel(${i})">✕</button></div></div>`).join('');
   $('cpHelp').textContent=apPhotos.length+' photos. Add as many as you want. ★ makes a photo the cover (shown on the list), ✕ removes it.';
@@ -691,10 +797,12 @@ $('cpPick').addEventListener('change',async e=>{
 });
 function apReset(){
   apEdit=null;apPhotos=[];apCover=null;apOrig=[];apLoading=false;
-  $('cpForm').reset();$('apAges').innerHTML='';
+  $('cpForm').reset();$('apAges').innerHTML='';cpCatChange();
   $('cpFormTitle').textContent='2. Add product';$('cpSave').textContent='Add product';$('cpCancel').classList.add('hidden');$('cpInfo').textContent='';
   renderApGrid();
 }
+function cpCatChange(){$('cpSubBox').classList.toggle('hidden',$('cpCatSel').value!=='kids')}
+const ckey=c=>String(c||'').trim().toUpperCase().replace(/[.#$\[\]\/\s]/g,'-');
 function cpAdminReload(){apList=[];apOldest='';apMore=false;cpAdminLoad(true)}
 function cpAdminLoad(first){
   let q=db.ref('cprods').orderByKey();
@@ -707,17 +815,24 @@ function cpAdminLoad(first){
   }).catch(()=>{$('cpAdminList').innerHTML='<p class="muted">Could not load the products.</p>'});
 }
 function renderApList(){
-  $('cpAdminList').innerHTML=apList.map(p=>`<div class="order">${p.cover?`<img src="${p.cover}" alt="">`:''}<b>${esc(p.t)}</b><br><span class="muted">${p.n||0} photos · ${agesOf(p).length} ages</span><div style="margin-top:8px"><button onclick="apEditStart('${esc(p.id)}')">✎ Edit</button> <button class="outline" onclick="apDelete('${esc(p.id)}')">Delete</button></div><div style="clear:both"></div></div>`).join('')||'<p class="muted">No products yet. Add your first product above.</p>';
+  $('cpAdminList').innerHTML=apList.map(p=>`<div class="order">${p.cover?`<img src="${p.cover}" alt="">`:''}<b>${esc(p.t)}</b> · ${esc(p.code||'no code')}${cpCatLabel(p)?` <span class="chip">${esc(cpCatLabel(p))}</span>`:''}<br><span class="muted">${p.n||0} photos · ${agesOf(p).length} ages</span><div style="margin-top:8px"><button onclick="apEditStart('${esc(p.id)}')">✎ Edit</button> <button class="outline" onclick="apColour('${esc(p.id)}')">Colour: ${p.colour==='no'?'Not available':'Available'} (tap to change)</button> <button class="outline" onclick="apDelete('${esc(p.id)}')">Delete</button></div><div style="clear:both"></div></div>`).join('')||'<p class="muted">No products yet. Add your first product above.</p>';
   $('cpAdminMore').classList.toggle('hidden',!apMore);
+}
+function apColour(id){
+  const p=apList.find(x=>x.id===id);if(!p)return;
+  const v=p.colour==='no'?'yes':'no';
+  db.ref('cprods/'+id+'/colour').set(v).then(()=>{p.colour=v;renderApList()}).catch(()=>alert('Could not change.'));
 }
 function apDelete(id){
   if(!confirm('Delete this product and all its photos?'))return;
-  Promise.all([db.ref('cprods/'+id).remove(),db.ref('cpphotos/'+id).remove()]).then(()=>{if(apEdit===id)apReset();cpAdminReload()}).catch(()=>alert('Could not delete.'));
+  const p=apList.find(x=>x.id===id),jobs=[db.ref('cprods/'+id).remove(),db.ref('cpphotos/'+id).remove()];
+  if(p&&p.code)jobs.push(db.ref('cpcodes/'+ckey(p.code)).remove());
+  Promise.all(jobs).then(()=>{if(apEdit===id)apReset();cpAdminReload()}).catch(()=>alert('Could not delete.'));
 }
 function apEditStart(id){
   const p=apList.find(x=>x.id===id);if(!p)return;
   apReset();apEdit=id;
-  const f=$('cpForm').elements;f['t'].value=p.t||'';f['p'].value=p.p||'';f['d'].value=p.d||'';
+  const f=$('cpForm').elements;f['t'].value=p.t||'';f['p'].value=p.p||'';f['d'].value=p.d||'';f['code'].value=p.code||'';f['cat'].value=p.cat||'';cpCatChange();f['sub'].value=p.sub||'';f['colour'].value=p.colour==='no'?'no':'yes';
   agesOf(p).forEach(x=>addAgeRow(x.a,x.p));
   $('cpFormTitle').textContent='Edit product: '+(p.t||'');$('cpSave').textContent='Save changes';$('cpCancel').classList.remove('hidden');
   apLoading=true;$('cpInfo').textContent='Loading current photos...';
@@ -733,13 +848,18 @@ $('cpForm').onsubmit=async e=>{
   e.preventDefault();
   if(apLoading){alert('Photos are still loading. Please wait a moment and try again.');return}
   const f=new FormData(e.target),btn=$('cpSave'),label=btn.textContent;
-  const t=String(f.get('t')||'').trim();
+  const t=String(f.get('t')||'').trim(),code=String(f.get('code')||'').trim(),cat=String(f.get('cat')||''),sub=cat==='kids'?String(f.get('sub')||''):'';
   if(!t){alert('Please enter the product name.');return}
+  if(!code){alert('Please enter a product code.');return}
+  if(!cat){alert('Please select a category.');return}
+  if(cat==='kids'&&!sub){alert('Please select the Kids sub-category (Girl Baby or Boy Baby).');return}
   const ages=[...document.querySelectorAll('#apAges .srow')].map(r=>({a:r.querySelector('.ag').value.trim(),p:r.querySelector('.ap').value.trim()})).filter(x=>x.a);
   for(const x of ages){if(!(numP(x.p)>0)){alert('Please enter the price for age "'+x.a+'".');return}x.p=String(numP(x.p))}
-  const id=apEdit||('P'+Date.now()),old=apList.find(x=>x.id===apEdit);
+  const id=apEdit||('P'+Date.now()),old=apList.find(x=>x.id===apEdit),ck=ckey(code);
   btn.disabled=true;btn.textContent='Saving... please wait';
   try{
+    const ex=await db.ref('cpcodes/'+ck).once('value');
+    if(ex.exists()&&ex.val()!==id){alert('This product code is already used. Please use a different code.');return}
     const keep=new Set(apPhotos.filter(x=>x.k).map(x=>x.k));
     for(const k of apOrig){if(!keep.has(k))await db.ref('cpphotos/'+id+'/'+k).remove()}
     const fresh=apPhotos.filter(x=>!x.k);
@@ -749,9 +869,11 @@ $('cpForm').onsubmit=async e=>{
     }
     const cv=apCover||apPhotos[0];
     const cover=cv?await shrinkSrc(cv.u,700,0.78):'';
-    const data={t,p:String(f.get('p')||'').trim(),d:String(f.get('d')||'').trim(),ages,cover,n:apPhotos.length};
+    const data={t,code,cat,sub,colour:String(f.get('colour'))==='no'?'no':'yes',p:String(f.get('p')||'').trim(),d:String(f.get('d')||'').trim(),ages,cover,n:apPhotos.length};
     if(old)await db.ref('cprods/'+id).update(data);
     else await db.ref('cprods/'+id).set(Object.assign(data,{created:Date.now()}));
+    await db.ref('cpcodes/'+ck).set(id);
+    if(old&&old.code&&ckey(old.code)!==ck)await db.ref('cpcodes/'+ckey(old.code)).remove();
     alert(old?'Changes saved.':'Product added.');
     apReset();cpAdminReload();
   }catch(err){alert('Could not save. Are you logged in and are the Firebase rules published?')}
@@ -767,9 +889,17 @@ function startAdminBookings(){
     bookings=arr.reverse();renderBookings();
   },()=>{$('bkAdminList').innerHTML='<p class="muted">Could not load the bookings. Are the Firebase rules published?</p>'});
 }
+const fmtDT=ts=>new Date(Number(ts)).toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function toggleBkList(){
+  bkOpen=!bkOpen;$('bkAdminList').classList.toggle('hidden',!bkOpen);$('bkToggle').setAttribute('aria-expanded',bkOpen?'true':'false');
+}
 function renderBookings(){
   const el=$('bkAdminList');if(!el)return;
-  el.innerHTML=bookings.map(b=>`<div class="order"><b>${esc(b.product)}</b>${b.age?' · Age: <b>'+esc(b.age)+'</b>':''}${b.price?' · ₹'+esc(b.price):''}<p>Booking: ${esc(b.id)} · Date: <b>${esc(longD(b.date))}</b></p><p><b>Customer:</b> ${esc(b.name)} · ${esc(b.phone)}</p><p><b>Address:</b> ${esc(b.address)}</p><p><b>Advance ₹${esc(b.adv||ADV)} · UPI Ref (UTR):</b> ${esc(b.utr||'-')}</p><p><b>Status:</b> ${b.confirmed?'✔ Advance confirmed':esc(b.status)}</p>${b.confirmed?`<button onclick="bkWaCustomer('${esc(b.id)}')">WhatsApp customer</button> `:`<button onclick="bkConfirm('${esc(b.id)}')">✔ Advance received - Confirm</button> `}<button class="outline" onclick="bkDelete('${esc(b.id)}')">Delete booking</button></div>`).join('')||'<p class="muted">No bookings yet.</p>';
+  $('bkToggleTxt').textContent='Bookings List ('+bookings.length+')';
+  el.innerHTML=bookings.map(b=>{
+    const log=Object.keys(b.waLog||{}).sort((x,y)=>Number(y)-Number(x)),n=Number(b.waCount)||log.length;
+    return `<div class="order"><b>${esc(b.product)}</b>${b.age?' · Age: <b>'+esc(b.age)+'</b>':''}${b.price?' · ₹'+esc(b.price):''}<p>Booking: ${esc(b.id)} · Date: <b>${esc(longD(b.date))}</b></p><p><b>Customer:</b> ${esc(b.name)} · ${esc(b.phone)}</p><p><b>Address:</b> ${esc(b.address)}</p><p><b>Advance ₹${esc(b.adv||ADV)} · UPI Ref (UTR):</b> ${esc(b.utr||'-')}</p><p><b>Status:</b> ${b.confirmed?'✔ Advance confirmed':esc(b.status)}</p>${b.confirmed?`<p class="wainfo"><b>WhatsApp opened: ${n} time${n===1?'':'s'}</b>${n?'':' (not opened yet)'}${log.length?'<br><span class="muted">'+log.map(k=>fmtDT(k)).map(esc).join('<br>')+'</span>':''}<br><span class="muted">"Opened" means the WhatsApp link was opened from this panel. Delivery cannot be verified.</span></p><button onclick="bkWaCustomer('${esc(b.id)}')">WhatsApp customer</button> `:`<button onclick="bkConfirm('${esc(b.id)}')">✔ Advance received - Confirm</button> `}<button class="outline" onclick="bkDelete('${esc(b.id)}')">Delete booking</button></div>`;
+  }).join('')||'<p class="muted">No bookings yet.</p>';
 }
 function bkConfirm(id){
   if(!confirm('Have you received the ₹'+ADV+' advance in your UPI app?'))return;
@@ -779,6 +909,8 @@ function bkWaCustomer(id){
   const b=bookings.find(x=>x.id===id);if(!b)return;
   const t=`Hello ${b.name}, thank you for booking with ${CONFIG.shopName}! 🙏\n\nYour advance of ₹${b.adv||ADV} is confirmed.\n\nBooking ID: ${b.id}\nProduct: ${b.product}${b.age?'\nAge: '+b.age:''}\nDate: ${longD(b.date)}\n\nWe will contact you shortly with the next steps. Thank you!`;
   window.open('https://wa.me/'+waDigits(b.phone)+'?text='+encodeURIComponent(t),'_blank');
+  db.ref('cbookings/'+id+'/waCount').transaction(c=>(Number(c)||0)+1);
+  db.ref('cbookings/'+id+'/waLog/'+Date.now()).set(true);
 }
 function bkDelete(id){
   const b=bookings.find(x=>x.id===id);if(!b)return;
@@ -796,7 +928,73 @@ function adRecalc(){
   }).then(()=>alert('Slots recalculated.')).catch(()=>alert('Could not recalculate.'));
 }
 
-function zoomImg(src){$('lb').innerHTML='<img src="'+src+'" alt="">';$('lb').classList.add('on')}
+// ===== Favourites, share, full-screen photo viewer =====
+const FAVK='vd_fav';
+function favList(){try{const a=JSON.parse(localStorage.getItem(FAVK)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function favSave(a){try{localStorage.setItem(FAVK,JSON.stringify(a))}catch(e){}}
+const isFav=k=>favList().includes(k);
+function actHTML(p){
+  const k=esc(p.key),f=isFav(p.key);
+  return `<div class="cacts"><button type="button" class="cact ${f?'on':''}" aria-label="${f?'Remove from favourites':'Add to favourites'}" onclick="toggleFav('${k}',event)">${f?'♥':'♡'}</button><button type="button" class="cact" aria-label="Share" onclick="shareProduct('${k}',event)">⤴</button></div>`;
+}
+function toggleFav(k,ev){
+  if(ev)ev.stopPropagation();
+  if(!k)return;
+  const a=favList(),i=a.indexOf(k);
+  if(i>=0)a.splice(i,1);else a.push(k);
+  favSave(a);render();updateDetailFav();
+  if(!$('favPage').classList.contains('hidden'))renderFav();
+}
+function updateDetailFav(){
+  const b=$('dFav');if(!b||!cur)return;
+  const f=isFav(cur.key);b.innerHTML=f?'♥ Saved to favourites':'♡ Save to favourites';b.classList.toggle('on',f);
+}
+function updFavN(){
+  const el=$('favN');if(!el)return;
+  const n=favList().filter(k=>products.some(p=>p.key===k)).length;
+  el.textContent=n?'('+n+')':'';
+}
+function openFav(){hideAll();$('favPage').classList.remove('hidden');window.scrollTo(0,0);renderFav()}
+function renderFav(){
+  const list=favList().map(k=>products.find(p=>p.key===k)).filter(Boolean);
+  $('favGrid').innerHTML=list.map((p,i)=>card(p,i)).join('')||'<p class="empty">You have not saved any products yet. Tap the ♡ on a product to save it here.</p>';
+  updFavN();
+}
+function shareProduct(k,ev){
+  if(ev)ev.stopPropagation();
+  const p=products.find(x=>x.key===k);if(!p)return;
+  const url=location.href.split('#')[0]+'#p='+encodeURIComponent(k),text=p.name+' - ₹'+eff(p)+' | '+CONFIG.shopName;
+  if(navigator.share){navigator.share({title:p.name,text,url}).catch(()=>{});return}
+  const wa=()=>window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>alert('Link copied. You can paste it anywhere to share this product.')).catch(wa);
+  else wa();
+}
+let hashOpened='';
+function openFromHash(){
+  const m=location.hash.match(/^#p=(.+)$/);
+  if(!m){hashOpened='';return}
+  let k;try{k=decodeURIComponent(m[1])}catch(e){return}
+  if(hashOpened===k)return;
+  if(products.some(x=>x.key===k)){hashOpened=k;openProduct(k)}
+}
+window.addEventListener('hashchange',openFromHash);
+let vImgs=[],vIdx=0;
+function openViewer(arr,i){
+  vImgs=(arr||[]).filter(Boolean);if(!vImgs.length)return;
+  $('vTrack').innerHTML=vImgs.map(u=>`<div class="vslide"><div class="vw wm"><img src="${u}" alt=""><i class="wmk"></i></div></div>`).join('');
+  $('viewer').classList.remove('hidden');document.body.style.overflow='hidden';
+  const multi=vImgs.length>1;
+  document.querySelectorAll('#viewer .vnav').forEach(b=>b.style.display=multi?'flex':'none');
+  requestAnimationFrame(()=>{const t=$('vTrack');vIdx=Math.max(0,Math.min(i||0,vImgs.length-1));t.scrollLeft=vIdx*t.clientWidth;vUpd()});
+}
+function vUpd(){$('vCount').textContent=vImgs.length>1?(vIdx+1)+' / '+vImgs.length:''}
+function vStep(d){const t=$('vTrack');t.scrollTo({left:(vIdx+d)*t.clientWidth,behavior:'smooth'})}
+function closeViewer(){$('viewer').classList.add('hidden');document.body.style.overflow='';$('vTrack').innerHTML=''}
+$('vTrack').addEventListener('scroll',()=>{const t=$('vTrack'),i=Math.round(t.scrollLeft/(t.clientWidth||1));if(i!==vIdx){vIdx=i;vUpd()}});
+$('vTrack').addEventListener('click',e=>{if(e.target.classList.contains('vslide'))closeViewer()});
+document.addEventListener('keydown',e=>{if($('viewer').classList.contains('hidden'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowRight')vStep(1);if(e.key==='ArrowLeft')vStep(-1)});
+function zoomImg(src){openViewer([src],0)}
+
 function slide(d){const s=$('slider');s.scrollBy({left:d*s.clientWidth,behavior:'smooth'})}
 $('slider').addEventListener('scroll',()=>{
   const s=$('slider'),i=Math.round(s.scrollLeft/(s.clientWidth||1));
@@ -808,7 +1006,7 @@ function openProduct(key){
   hideAll();$('detail').classList.remove('hidden');window.scrollTo(0,0);
   $('dName').textContent=p.name;
   $('dCat').textContent='Vivyaa Designer'+(p.cat?' · '+catLabel(p.cat):'');
-  setRate();startReviews(p.key);
+  setRate();startReviews(p.key);updateDetailFav();
   $('dPrice').innerHTML=`${priceHTML(p)} <span class="muted">${shipTxt(p)}</span>`;
   $('dDetails').textContent=p.details||'';
   setSlides([p.thumb||p.photo].filter(Boolean));
@@ -1154,7 +1352,7 @@ function editProduct(key){
   const p=products.find(x=>x.key===key);if(!p)return;
   resetFormUI();editKey=key;tab('manage');
   const f=$('productForm').elements;
-  f['name'].value=p.name||'';f['code'].value=p.id||key;f['code'].readOnly=true;f['cat'].value=p.cat||'';
+  f['name'].value=p.name||'';f['code'].value=p.id||key;f['code'].readOnly=false;f['cat'].value=p.cat||'';
   f['price'].value=p.price;f['discount'].value=dsc(p);f['shipping'].value=p.shipping||0;f['details'].value=p.details||'';f['sizeNote'].value=p.sizeNote||'';
   sizesOf(p).forEach(s=>addSizeRow(s));
   $('formTitle').textContent='Edit Product: '+(p.name||'');
@@ -1177,7 +1375,9 @@ $('productForm').onsubmit=async e=>{
   const form=e.target,f=new FormData(form),btn=$('addBtn'),editing=editKey,label=btn.textContent;
   const discount=Math.round(Number(f.get('discount')||0));
   if(discount<0||discount>90){alert('Discount must be between 0 and 90 %.');return}
-  const code=editing?String((products.find(x=>x.key===editing)||{}).id||editing):(String(f.get('code')||'').trim()||('VD-'+Date.now()));
+  const code=String(f.get('code')||'').trim()||(editing?String((products.find(x=>x.key===editing)||{}).id||editing):'');
+  if(!code){alert('Please enter a product code.');return}
+  if(products.some(x=>x.key!==editing&&String(x.id||x.key).toLowerCase()===code.toLowerCase())){alert('This product code is already used. Use a different code.');return}
   const key=editing||code.replace(/[.#$\[\]\/\s]/g,'-');
   btn.disabled=true;btn.textContent='Saving... please wait';
   try{
