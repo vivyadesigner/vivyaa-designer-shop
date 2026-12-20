@@ -132,6 +132,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 .ph .badge.off{left:10px;right:auto;top:auto;bottom:10px}
 .dacts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.dacts .outline.on{color:#d1344c;border-color:#d1344c}
 #favN{font-size:11px}
+.favh{font-family:'Cormorant Garamond',Georgia,serif;font-size:26px;margin:26px 0 12px}
 #viewer{position:fixed;inset:0;background:rgba(8,6,4,.985);z-index:300;display:flex;align-items:center;justify-content:center}#viewer.hidden{display:none}
 .vtrack{display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.vtrack::-webkit-scrollbar{display:none}
 .vslide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;scroll-snap-stop:always}
@@ -185,8 +186,11 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <a id="sWa" class="btnlink hidden" target="_blank">Send order details on WhatsApp</a><br><button onclick="showStore()">Back to Home</button></section>
 
 <section id="custPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="cpwrap"><div id="cpArt" class="cpart"></div><span class="eyebrow">Vivyaa Designer</span><h1 id="cpTitle"></h1><i class="orn"></i><button type="button" id="cpToggle" class="cptoggle" onclick="toggleCpSection()" aria-expanded="false"><span>Customize Products</span><i class="chev">▾</i></button><div id="cpSection" class="hidden"><div id="cpTabs" class="tabs"></div><div id="cpSubTabs" class="tabs sub hidden"></div><div id="cpGrid" class="cpgrid"></div><div id="cpMoreBox" style="text-align:center;margin-bottom:20px"></div></div><div class="cnote"><p id="cpN1"></p><p id="cpN2" class="kn"></p></div></div></section>
-<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><button type="button" id="ppDtlBtn" class="dtl" aria-expanded="false" onclick="togglePpDtl()" style="max-width:420px;margin:10px auto">DETAILS <i>▾</i></button><div id="ppDetails" class="dtlbox hidden" style="max-width:420px;margin:0 auto 10px;text-align:left"></div><div id="ppGrid" class="ppgrid"></div><div id="ppMore" style="text-align:center;margin:14px 0"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
-<section id="favPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="sec"><span class="eyebrow">Saved by you</span><h2>My Favourites</h2><i class="orn"></i></div><div id="favGrid" class="grid"></div></section>
+<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><div class="dacts" style="justify-content:center"><button type="button" class="outline" id="ppFav" onclick="toggleCFav(cpCur&&cpCur.id)">&#9825; Save to favourites</button><button type="button" class="outline" onclick="shareCprod(cpCur&&cpCur.id)">&#10548; Share</button></div><button type="button" id="ppDtlBtn" class="dtl" aria-expanded="false" onclick="togglePpDtl()" style="max-width:420px;margin:10px auto">DETAILS <i>▾</i></button><div id="ppDetails" class="dtlbox hidden" style="max-width:420px;margin:0 auto 10px;text-align:left"></div><div class="sliderwrap wm" style="max-width:520px;margin:14px auto"><div id="ppSlider" class="slider"></div><i class="wmk"></i><button type="button" class="nav prev" id="ppPrev" onclick="ppSlide(-1)">‹</button><button type="button" class="nav next" id="ppNext" onclick="ppSlide(1)">›</button><div id="ppDots" class="dots"></div></div><div id="ppCount" class="muted" style="text-align:center;margin:4px 0 10px"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
+<section id="favPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="sec"><span class="eyebrow">Saved by you</span><h2>My Favourites</h2><i class="orn"></i></div>
+<h3 id="favShopH" class="favh hidden">Shop products</h3><div id="favGrid" class="grid"></div>
+<div id="favcWrap" class="hidden"><h3 class="favh">Customize designs</h3><div id="favcGrid" class="cpgrid"></div></div>
+<p id="favEmpty" class="empty hidden">You have not saved any products yet. Tap the ♡ on a product to save it here.</p></section>
 <section id="bkPage" class="hidden"><button class="outline" id="bkBack" onclick="bkBackClick()">← Back</button><div class="cpwrap" style="max-width:520px">
 <div id="bkStep1"><span class="eyebrow">Vivyaa Designer</span><h1>Choose your date</h1><i class="orn"></i>
 <div id="bkSummary" class="panel" style="text-align:left;margin:16px 0"></div>
@@ -473,6 +477,7 @@ function fixLink(v){
 const CDEF={title:'Customize your outfit just the way you want',cover:'',btn:'Customize your design',note1:'Note: Price is for the basic design only. Embroidery charges are extra, based on your requirements and design.😊',note2:'ಗಮನಿಸಿ: ಬೆಲೆಯು ಬೇಸಿಕ್ ವಿನ್ಯಾಸಕ್ಕೆ ಮಾತ್ರ. ನಿಮ್ಮ ಅಗತ್ಯ ಮತ್ತು ವಿನ್ಯಾಸಕ್ಕೆ ಅನುಗುಣವಾಗಿ ಎಂಬ್ರಾಯ್ಡರಿ ಶುಲ್ಕ ಪ್ರತ್ಯೇಕವಾಗಿರುತ್ತದೆ. 😊',cap:1,minDays:0,wa:'',colYes:'Same Colour Available',colNo:'Same Colour Not Available. If you would like a different colour, please continue.'};
 const ADV=500;
 let cset=Object.assign({},CDEF),cpHas=false,cpList=[],cpOldest='',cpHasMore=false,cpCur=null,ppItems=[],ppLast='',ppHasMore=false,cpSel={};
+let cpMap={},cpFrom='cust',ppBusy=false,cpFavList=[];
 let cpOpen=false,cpCat='all',cpSub='all',cpAuto=0,cpLoaded=false,cpDtl={},ppDtlOpen=false,site={},bkOpen=false,logoDraft='';
 const ICON0=(document.querySelector('link[rel=icon]')||{}).href||'';
 let cdates={},cblocked={},bkP=null,bkAge=null,bkDate='',bkCalSt=null,bkData=null,bkOrder=null;
@@ -528,6 +533,8 @@ function cpFilterChanged(){
 function setCpCat(k){cpCat=k;cpSub='all';cpFilterChanged()}
 function setCpSub(k){cpSub=k;cpFilterChanged()}
 function backToCust(){
+  if(cpFrom==='fav'){openFav();return}
+  if(!cpLoaded){openCust();return}
   hideAll();$('custPage').classList.remove('hidden');window.scrollTo(0,0);cpCur=null;
   if(cpOpen)renderCpGrid();
 }
@@ -562,51 +569,126 @@ function ctrlHTML(p){
 function dtlHTML(p){
   return `${p.code?`<div>Product code: <b>${esc(p.code)}</b></div>`:''}${cpCatLabel(p)?`<div>Category: <b>${esc(cpCatLabel(p))}</b></div>`:''}${p.d?`<div style="white-space:pre-line;margin-top:4px">${esc(p.d)}</div>`:'<div class="muted">No more details.</div>'}`;
 }
-function toggleDtl(id){cpDtl[id]=!cpDtl[id];renderCpGrid()}
+function toggleDtl(id){cpDtl[id]=!cpDtl[id];rerenderCp()}
 function togglePpDtl(){
   ppDtlOpen=!ppDtlOpen;
   $('ppDetails').classList.toggle('hidden',!ppDtlOpen);$('ppDtlBtn').setAttribute('aria-expanded',ppDtlOpen?'true':'false');
 }
+const cpFind=id=>cpMap[id]||cpList.find(x=>x.id===id)||null;
+function cpCardHTML(p,from){
+  cpMap[p.id]=p;
+  const id=esc(p.id),open=!!cpDtl[p.id],cl=cpCatLabel(p),f=from||'cust';
+  return `<div class="pcard2"><div class="pimg wm" onclick="openCprod('${id}','${f}')">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${cactsC(p)}<i class="wmk"></i></div><div class="pb2"><h4 onclick="openCprod('${id}','${f}')" style="cursor:pointer">${esc(p.t)}</h4>${cl?`<span class="chip" style="margin:0">${esc(cl)}</span>`:''}<button type="button" class="dtl" aria-expanded="${open}" onclick="toggleDtl('${id}')">DETAILS <i>▾</i></button><div class="dtlbox ${open?'':'hidden'}">${dtlHTML(p)}</div>${ctrlHTML(p)}</div></div>`;
+}
 function renderCpGrid(){
   const list=cpFiltered();
-  $('cpGrid').innerHTML=list.map(p=>{
-    const id=esc(p.id),open=!!cpDtl[p.id],cl=cpCatLabel(p);
-    return `<div class="pcard2"><div class="pimg wm" onclick="openCprod('${id}')">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}<i class="wmk"></i></div><div class="pb2"><h4 onclick="openCprod('${id}')" style="cursor:pointer">${esc(p.t)}</h4>${cl?`<span class="chip" style="margin:0">${esc(cl)}</span>`:''}<button type="button" class="dtl" aria-expanded="${open}" onclick="toggleDtl('${id}')">DETAILS <i>▾</i></button><div class="dtlbox ${open?'':'hidden'}">${dtlHTML(p)}</div>${ctrlHTML(p)}</div></div>`;
-  }).join('')||`<p class="muted" style="grid-column:1/-1;text-align:center">${cpList.length||cpHasMore?'No designs in this category yet.':'New designs are coming soon.'}</p>`;
+  $('cpGrid').innerHTML=list.map(p=>cpCardHTML(p,'cust')).join('')||`<p class="muted" style="grid-column:1/-1;text-align:center">${cpList.length||cpHasMore?'No designs in this category yet.':'New designs are coming soon.'}</p>`;
   $('cpMoreBox').innerHTML=cpHasMore?'<button class="outline" onclick="cpAuto=0;loadCprods(false)">Show more designs</button>':'';
+}
+function rerenderCp(){
+  if(!$('cprodPage').classList.contains('hidden')&&cpCur)renderPpCtrl();
+  else if(!$('favPage').classList.contains('hidden'))renderFavc();
+  else renderCpGrid();
+}
+// ----- favourites and share for Customize products -----
+const FAVC='vd_favc';
+function favcList(){try{const a=JSON.parse(localStorage.getItem(FAVC)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+function favcSave(a){try{localStorage.setItem(FAVC,JSON.stringify(a))}catch(e){}}
+const isFavc=id=>favcList().includes(id);
+function cactsC(p){
+  const id=esc(p.id),f=isFavc(p.id);
+  return `<div class="cacts"><button type="button" class="cact ${f?'on':''}" aria-label="${f?'Remove from favourites':'Add to favourites'}" onclick="toggleCFav('${id}',event)">${f?'♥':'♡'}</button><button type="button" class="cact" aria-label="Share" onclick="shareCprod('${id}',event)">⤴</button></div>`;
+}
+function toggleCFav(id,ev){
+  if(ev)ev.stopPropagation();
+  if(!id)return;
+  const a=favcList(),i=a.indexOf(id);
+  if(i>=0)a.splice(i,1);else a.push(id);
+  favcSave(a);updFavN();updatePpFav();rerenderCp();
+}
+function updatePpFav(){
+  const b=$('ppFav');if(!b||!cpCur)return;
+  const f=isFavc(cpCur.id);b.innerHTML=f?'♥ Saved to favourites':'♡ Save to favourites';b.classList.toggle('on',f);
+}
+function shareCprod(id,ev){
+  if(ev)ev.stopPropagation();
+  const p=cpFind(id);if(!p)return;
+  const url=location.href.split('#')[0]+'#c='+encodeURIComponent(id),text=p.t+' | '+CONFIG.shopName+' (Customize)';
+  if(navigator.share){navigator.share({title:p.t,text,url}).catch(()=>{});return}
+  const wa=()=>window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>alert('Link copied. You can paste it anywhere to share this design.')).catch(wa);
+  else wa();
+}
+function openCprodById(id){
+  db.ref('cprods/'+id).once('value').then(s=>{
+    if(!s.exists())return;
+    cpMap[id]=Object.assign({id},s.val());
+    openCprod(id,'cust');
+  }).catch(()=>{});
+}
+async function renderFavc(){
+  const ids=favcList();
+  $('favcWrap').classList.toggle('hidden',!ids.length);
+  $('favEmpty').classList.toggle('hidden',!!(ids.length||favList().some(k=>products.some(p=>p.key===k))));
+  if(!ids.length){$('favcGrid').innerHTML='';return}
+  const miss=ids.filter(id=>!cpMap[id]);
+  if(miss.length){
+    $('favcGrid').innerHTML='<div class="skel" style="aspect-ratio:4/5"></div>';
+    await Promise.all(miss.map(id=>db.ref('cprods/'+id).once('value').then(s=>{if(s.exists())cpMap[id]=Object.assign({id},s.val())}).catch(()=>{})));
+  }
+  const gone=ids.filter(id=>!cpMap[id]);
+  if(gone.length&&gone.length<ids.length)favcSave(ids.filter(id=>cpMap[id]));
+  const list=favcList().map(id=>cpMap[id]).filter(Boolean);
+  $('favcWrap').classList.toggle('hidden',!list.length);
+  $('favcGrid').innerHTML=list.map(p=>cpCardHTML(p,'fav')).join('');
+  updFavN();
 }
 function pickAge(id,i){
   if(cpSel[id]===i)delete cpSel[id];else cpSel[id]=i;
-  if(cpCur&&cpCur.id===id&&!$('cprodPage').classList.contains('hidden'))renderPpCtrl();else renderCpGrid();
+  rerenderCp();
 }
 function renderPpCtrl(){if(cpCur)$('ppCtrl').innerHTML=ctrlHTML(cpCur)}
 const ppUrls=()=>ppItems.map(x=>x.u);
-const ppHTML=()=>ppItems.map((x,i)=>`<div class="pimg wm"><img src="${x.u}" alt="${esc(cpCur?cpCur.t:'')} ${i+1}" loading="lazy" decoding="async" onclick="openViewer(ppUrls(),${i})"><i class="wmk"></i></div>`).join('');
-function openCprod(id){
-  const p=cpList.find(x=>x.id===id);if(!p)return;
-  cpCur=p;hideAll();$('cprodPage').classList.remove('hidden');window.scrollTo(0,0);
+function openCprod(id,from){
+  const p=cpFind(id);if(!p)return;
+  cpFrom=from||'cust';cpCur=p;hideAll();$('cprodPage').classList.remove('hidden');window.scrollTo(0,0);
   $('ppTitle').textContent=p.t||'';
   ppDtlOpen=false;$('ppDetails').innerHTML=dtlHTML(p);$('ppDetails').classList.add('hidden');$('ppDtlBtn').setAttribute('aria-expanded','false');
-  renderPpCtrl();
-  ppItems=[];ppLast='';ppHasMore=false;
-  $('ppGrid').innerHTML=p.n?'<div class="skel" style="aspect-ratio:4/5;grid-column:1/-1"></div>':(p.cover?`<div class="pimg wm"><img src="${p.cover}" alt="" onclick="zoomImg(this.src)"><i class="wmk"></i></div>`:'');
-  $('ppMore').innerHTML='';
+  renderPpCtrl();updatePpFav();
+  ppItems=[];ppLast='';ppHasMore=false;ppBusy=false;
+  $('ppSlider').scrollLeft=0;renderPpSlider();
   if(p.n)loadPphotos(true);
 }
+function renderPpSlider(){
+  const sl=$('ppSlider'),keep=sl.scrollLeft,arr=ppUrls(),n=arr.length;
+  sl.innerHTML=n?arr.map((u,i)=>`<img src="${u}" alt="${esc(cpCur?cpCur.t:'')} ${i+1}" loading="lazy" decoding="async" onclick="openViewer(ppUrls(),${i})">`).join(''):(cpCur&&cpCur.cover?`<img src="${cpCur.cover}" alt="" onclick="openViewer([this.src],0)">`:'<div class="noimg" style="flex:0 0 100%;aspect-ratio:4/5">VIVYAA</div>');
+  sl.scrollLeft=keep;
+  $('ppDots').innerHTML=n>1&&n<=14?arr.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join(''):'';
+  ['ppPrev','ppNext'].forEach(k=>$(k).style.display=n>1?'block':'none');
+  $('ppCount').textContent=n>1?(Math.round(keep/(sl.clientWidth||1))+1)+' / '+n+(ppHasMore?'+':''):'';
+}
+function ppSlide(d){const s=$('ppSlider');s.scrollBy({left:d*s.clientWidth,behavior:'smooth'})}
+$('ppSlider').addEventListener('scroll',()=>{
+  const s=$('ppSlider'),i=Math.round(s.scrollLeft/(s.clientWidth||1)),n=ppItems.length;
+  document.querySelectorAll('#ppDots i').forEach((d,k)=>d.classList.toggle('on',k===i));
+  if(n>1)$('ppCount').textContent=(i+1)+' / '+n+(ppHasMore?'+':'');
+  if(ppHasMore&&!ppBusy&&i>=n-2)loadPphotos(false);
+});
 function loadPphotos(first){
-  const id=cpCur&&cpCur.id;if(!id)return;
+  const id=cpCur&&cpCur.id;if(!id||ppBusy)return;
+  ppBusy=true;
   let q=db.ref('cpphotos/'+id).orderByKey();
   q=first?q.limitToFirst(8):q.startAt(ppLast).limitToFirst(9);
   q.once('value').then(s=>{
+    ppBusy=false;
     if(!cpCur||cpCur.id!==id)return;
     const arr=[];s.forEach(ch=>{arr.push({k:ch.key,u:ch.val()})});
     const items=first?arr:arr.filter(x=>x.k!==ppLast);
     ppItems=ppItems.concat(items);
     if(items.length)ppLast=items[items.length-1].k;
     ppHasMore=arr.length===(first?8:9);
-    $('ppGrid').innerHTML=ppHTML();
-    $('ppMore').innerHTML=ppHasMore?'<button class="outline" onclick="loadPphotos(false)">Show more photos</button>':'';
-  }).catch(()=>{if(cpCur&&cpCur.id===id)$('ppGrid').innerHTML=''});
+    renderPpSlider();
+  }).catch(()=>{ppBusy=false});
 }
 
 // ===== Calendar (shared by customer and admin) =====
@@ -642,7 +724,7 @@ function refreshCals(){
 // ===== Booking (customer) =====
 function showBk(n){[1,2,3].forEach(i=>$('bkStep'+i).classList.toggle('hidden',i!==n));$('bkBack').classList.toggle('hidden',n===3);window.scrollTo(0,0)}
 function startBooking(id){
-  const p=cpList.find(x=>x.id===id)||(cpCur&&cpCur.id===id?cpCur:null);if(!p)return;
+  const p=cpFind(id)||(cpCur&&cpCur.id===id?cpCur:null);if(!p)return;
   const ages=agesOf(p),sel=cpSel[id];
   if(ages.length&&sel===undefined){alert('Please select an age first.');return}
   bkP=p;bkAge=ages.length?ages[sel]:null;bkDate='';bkData=null;bkOrder=null;
@@ -951,13 +1033,15 @@ function updateDetailFav(){
 }
 function updFavN(){
   const el=$('favN');if(!el)return;
-  const n=favList().filter(k=>products.some(p=>p.key===k)).length;
+  const n=favList().filter(k=>products.some(p=>p.key===k)).length+favcList().length;
   el.textContent=n?'('+n+')':'';
 }
 function openFav(){hideAll();$('favPage').classList.remove('hidden');window.scrollTo(0,0);renderFav()}
 function renderFav(){
   const list=favList().map(k=>products.find(p=>p.key===k)).filter(Boolean);
-  $('favGrid').innerHTML=list.map((p,i)=>card(p,i)).join('')||'<p class="empty">You have not saved any products yet. Tap the ♡ on a product to save it here.</p>';
+  $('favGrid').innerHTML=list.map((p,i)=>card(p,i)).join('');
+  $('favShopH').classList.toggle('hidden',!list.length);
+  renderFavc();
   updFavN();
 }
 function shareProduct(k,ev){
@@ -971,6 +1055,12 @@ function shareProduct(k,ev){
 }
 let hashOpened='';
 function openFromHash(){
+  const mc=location.hash.match(/^#c=(.+)$/);
+  if(mc){
+    let id;try{id=decodeURIComponent(mc[1])}catch(e){return}
+    if(hashOpened==='c:'+id)return;
+    hashOpened='c:'+id;openCprodById(id);return;
+  }
   const m=location.hash.match(/^#p=(.+)$/);
   if(!m){hashOpened='';return}
   let k;try{k=decodeURIComponent(m[1])}catch(e){return}
