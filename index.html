@@ -152,6 +152,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 .logoprev{background:#2a2218;padding:14px;border-radius:12px;display:inline-block;margin:6px 0 10px}.logoprev img{max-height:90px;display:block}
 .wainfo{font-size:13px;background:#faf6ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .empty{grid-column:1/-1;text-align:center;color:#8a7a58;padding:30px 10px}
+.pcode{font-size:12px;color:#8a7a58;letter-spacing:.5px;margin:2px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.bn{font-size:21px;letter-spacing:5px}.hlogo{width:170px;height:165px}.panel{padding:16px}}
 </style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button><button class="hbtn hidden" id="hCust" onclick="goCust()">Customize</button><button class="hbtn" id="hFav" onclick="openFav()">&#9825; Favourites <span id="favN"></span></button></div></header>
@@ -186,7 +187,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <a id="sWa" class="btnlink hidden" target="_blank">Send order details on WhatsApp</a><br><button onclick="showStore()">Back to Home</button></section>
 
 <section id="custPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="cpwrap"><div id="cpArt" class="cpart"></div><span class="eyebrow">Vivyaa Designer</span><h1 id="cpTitle"></h1><i class="orn"></i><button type="button" id="cpToggle" class="cptoggle" onclick="toggleCpSection()" aria-expanded="false"><span>Customize Products</span><i class="chev">▾</i></button><div id="cpSection" class="hidden"><div id="cpTabs" class="tabs"></div><div id="cpSubTabs" class="tabs sub hidden"></div><div id="cpGrid" class="cpgrid"></div><div id="cpMoreBox" style="text-align:center;margin-bottom:20px"></div></div><div class="cnote"><p id="cpN1"></p><p id="cpN2" class="kn"></p></div></div></section>
-<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><div class="dacts" style="justify-content:center"><button type="button" class="outline" id="ppFav" onclick="toggleCFav(cpCur&&cpCur.id)">&#9825; Save to favourites</button><button type="button" class="outline" onclick="shareCprod(cpCur&&cpCur.id)">&#10548; Share</button></div><button type="button" id="ppDtlBtn" class="dtl" aria-expanded="false" onclick="togglePpDtl()" style="max-width:420px;margin:10px auto">DETAILS <i>▾</i></button><div id="ppDetails" class="dtlbox hidden" style="max-width:420px;margin:0 auto 10px;text-align:left"></div><div class="sliderwrap wm" style="max-width:520px;margin:14px auto"><div id="ppSlider" class="slider"></div><i class="wmk"></i><button type="button" class="nav prev" id="ppPrev" onclick="ppSlide(-1)">‹</button><button type="button" class="nav next" id="ppNext" onclick="ppSlide(1)">›</button><div id="ppDots" class="dots"></div></div><div id="ppCount" class="muted" style="text-align:center;margin:4px 0 10px"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
+<section id="cprodPage" class="hidden"><button class="outline" onclick="backToCust()">← Back</button><div class="cpwrap"><span class="eyebrow">Vivyaa Designer</span><h1 id="ppTitle"></h1><p id="ppCode" class="pcode" style="text-align:center"></p><div class="dacts" style="justify-content:center"><button type="button" class="outline" id="ppFav" onclick="toggleCFav(cpCur&&cpCur.id)">&#9825; Save to favourites</button><button type="button" class="outline" onclick="shareCprod(cpCur&&cpCur.id)">&#10548; Share</button></div><button type="button" id="ppDtlBtn" class="dtl" aria-expanded="false" onclick="togglePpDtl()" style="max-width:420px;margin:10px auto">DETAILS <i>▾</i></button><div id="ppDetails" class="dtlbox hidden" style="max-width:420px;margin:0 auto 10px;text-align:left"></div><div class="sliderwrap wm" style="max-width:520px;margin:14px auto"><div id="ppSlider" class="slider"></div><i class="wmk"></i><button type="button" class="nav prev" id="ppPrev" onclick="ppSlide(-1)">‹</button><button type="button" class="nav next" id="ppNext" onclick="ppSlide(1)">›</button><div id="ppDots" class="dots"></div></div><div id="ppCount" class="muted" style="text-align:center;margin:4px 0 10px"></div><div id="ppCtrl" class="ppctrl"></div></div></section>
 <section id="favPage" class="hidden"><button class="outline" onclick="showStore()">← Back</button><div class="sec"><span class="eyebrow">Saved by you</span><h2>My Favourites</h2><i class="orn"></i></div>
 <h3 id="favShopH" class="favh hidden">Shop products</h3><div id="favGrid" class="grid"></div>
 <div id="favcWrap" class="hidden"><h3 class="favh">Customize designs</h3><div id="favcGrid" class="cpgrid"></div></div>
@@ -209,12 +210,12 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 </div></section>
 <section id="login" class="panel hidden"><h2>Admin Login</h2><label>Email</label><input id="lemail" type="email" autocomplete="username"><label>Password</label><input id="lpass" type="password" autocomplete="current-password"><button onclick="doLogin()">Login</button> <button class="outline" onclick="showStore()">Back</button><p id="lerr" class="muted"></p></section>
 
-<section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
+<section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize Settings</button><button onclick="tab('cprod')">Customize Products</button><button onclick="tab('book')" id="bkTabBtn">Bookings</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
 <div id="ordersTab"><h3>Customer Orders</h3><div id="orders"></div></div>
 <div id="giftTab" class="hidden"><h3>Generate Gift Card</h3><form id="giftForm"><label>Gift card amount (₹)</label><input name="amount" type="number" min="1" required><label>Note (optional, e.g. name of the person)</label><input name="note"><button>Generate gift card</button></form><p class="muted">Valid for 60 days from today. Can be used only once. If the product costs less than the gift card, the extra amount is not carried forward.</p><h3>All Gift Cards</h3><div id="giftList"></div></div>
 <div id="custTab" class="hidden"><h3>Website logo &amp; watermark</h3>
 <form id="logoForm"><label>Logo (shown in the header, banner and footer, and as the watermark on product photos). Use a PNG with a transparent background.</label><div id="logoBox"></div><input id="logoPick" type="file" accept="image/*" style="display:none"><button type="button" class="outline" onclick="document.getElementById('logoPick').click()">+ Choose new logo</button> <button type="button" class="outline" onclick="logoReset()">Use original logo</button><label style="margin-top:12px">Show the logo watermark on product photos</label><select name="wm"><option value="1">Yes</option><option value="0">No</option></select><button id="logoSave">Save logo settings</button></form>
-<h3 style="margin-top:30px">1. Poster &amp; booking settings</h3>
+<h3 style="margin-top:30px">Poster &amp; booking settings</h3>
 <form id="csForm"><label>Headline (top of the Customize page)</label><input name="title" placeholder="Customize your outfit just the way you want">
 <label>Poster image (optional). If you add none, the built-in black and gold poster is shown.</label><div id="csCoverBox"></div><input id="csCoverPick" type="file" accept="image/*" style="display:none"><button type="button" class="outline" onclick="document.getElementById('csCoverPick').click()">+ Choose poster image</button><p id="csInfo" class="muted" style="margin:6px 0 10px"></p>
 <label>Note (English), shown with the price</label><textarea name="note1" rows="2">Note: Price is for the basic design only. Embroidery charges are extra, based on your requirements and design.😊</textarea>
@@ -226,9 +227,10 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers can book dates up to 100 days from today.</p>
 <label>Shop WhatsApp number (used by the CONTINUE TO WHATSAPP button)</label><input name="wa" inputmode="numeric" placeholder="9876543210">
 <button id="csSave">Save settings</button></form>
-<h3 id="cpFormTitle" style="margin-top:30px">2. Add product</h3>
+</div>
+<div id="cprodTab" class="hidden"><h3 id="cpFormTitle">Add product</h3>
 <form id="cpForm"><label>Product name *</label><input name="t" maxlength="100" placeholder="Product name">
-<label>Product code * (must be unique)</label><input name="code" maxlength="40" placeholder="CP-001">
+<label>Product code (created automatically: VH1, VH2, VH3 ...)</label><input name="code" maxlength="40" readonly>
 <label>Category *</label><select name="cat" id="cpCatSel" onchange="cpCatChange()"><option value="">Select category</option><option value="boys">Boys</option><option value="girls">Girls</option><option value="kids">Kids</option></select>
 <div id="cpSubBox" class="hidden"><label>Kids sub-category *</label><select name="sub"><option value="">Select</option><option value="girlbaby">Girl Baby</option><option value="boybaby">Boy Baby</option></select></div>
 <label>Same colour availability (shown after the customer picks an age)</label><select name="colour"><option value="yes">Same Colour Available</option><option value="no">Same Colour Not Available</option></select>
@@ -237,10 +239,11 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label style="margin-top:14px">Price (only if this product has no ages)</label><input name="p" maxlength="30" placeholder="Example: 1200">
 <label>Product photos (add as many as you want)</label><div id="cpGridA" class="pgrid"></div><input id="cpPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('cpPick').click()">+ Add photos</button><p id="cpHelp" class="muted" style="margin:6px 0 0"></p><p id="cpInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="cpSave">Add product</button> <button type="button" id="cpCancel" class="outline hidden" onclick="apReset()">Cancel edit</button></form>
-<h3 style="margin-top:30px">Your Customize products</h3><div id="cpAdminList"></div><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
-<h3 style="margin-top:30px">3. Bookings</h3><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="false"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList" class="hidden"></div>
-<h3 style="margin-top:30px">4. Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
-<div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code * (must be unique)</label><input name="code" placeholder="VD-001" required><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
+<h3 style="margin-top:30px">Your Customize products <span id="cpCount" class="muted"></span></h3><input id="cpSearch" placeholder="Search by product name or code" oninput="renderApList()"><div id="cpAdminList"></div><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
+</div>
+<div id="bookTab" class="hidden"><h3>Bookings</h3><div id="bkFilters" class="tabs"></div><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="true"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList"></div>
+<h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
+<div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code (created automatically: VH1, VH2, VH3 ...)</label><input name="code" readonly required><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
 <label>Size note (optional)</label><input name="sizeNote" placeholder="e.g. All measurements are in inches"><label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button> <button type="button" class="outline" onclick="addKidsSizes()">+ Kids age sizes (1-12 Years)</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="addBtn">Add Product</button> <button type="button" id="cancelEdit" class="outline hidden" onclick="cancelEdit()">Cancel edit</button></form><h3>Existing Products</h3><div id="adminProducts"></div></div></section>
@@ -304,7 +307,7 @@ if(ready){
     openFromHash();updFavN();
   },()=>{$('products').innerHTML='<p>Could not load products. Please refresh.</p>'});
   auth.onAuthStateChanged(u=>{
-    isAdmin=!!u;renderReviews();
+    isAdmin=!!u;renderReviews();if(u)startAdminBookings();
     if(u){
       db.ref('giftcards').on('value',s=>{
         const v=s.val()||{};
@@ -340,7 +343,7 @@ function goCat(k,scroll){
 }
 function card(p,i){
   const sold=isSold(p),src=p.thumb||p.photo,isNew=!sold&&p.created&&(Date.now()-p.created)<10*DAY;
-  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph wm">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}${actHTML(p)}<i class="wmk"></i></div><div class="cb"><h3>${esc(p.name)}</h3><div class="price">${priceHTML(p)}</div>${ratingHTML(p.key)}<p class="ship">${shipTxt(p)}</p></div></article>`;
+  return `<article class="card ${sold?'soldc':''}" style="--i:${i%8}" onclick="openProduct('${esc(p.key)}')"><div class="ph wm">${src?`<img src="${src}" alt="${esc(p.name)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${isNew?'<span class="badge new">NEW</span>':''}${dsc(p)&&!sold?`<span class="badge off">${dsc(p)}% OFF</span>`:''}${sold?'<span class="ribbon">SOLD OUT</span>':''}${actHTML(p)}<i class="wmk"></i></div><div class="cb"><h3>${esc(p.name)}</h3><div class="pcode">Code: ${esc(p.id||p.key)}</div><div class="price">${priceHTML(p)}</div>${ratingHTML(p.key)}<p class="ship">${shipTxt(p)}</p></div></article>`;
 }
 function render(){
   const sorted=[...products].sort((a,b)=>(isSold(a)-isSold(b))||((b.created||0)-(a.created||0)));
@@ -478,7 +481,7 @@ const CDEF={title:'Customize your outfit just the way you want',cover:'',btn:'Cu
 const ADV=500;
 let cset=Object.assign({},CDEF),cpHas=false,cpList=[],cpOldest='',cpHasMore=false,cpCur=null,ppItems=[],ppLast='',ppHasMore=false,cpSel={};
 let cpMap={},cpFrom='cust',ppBusy=false,cpFavList=[];
-let cpOpen=false,cpCat='all',cpSub='all',cpAuto=0,cpLoaded=false,cpDtl={},ppDtlOpen=false,site={},bkOpen=false,logoDraft='';
+let cpOpen=false,cpCat='all',cpSub='all',cpAuto=0,cpLoaded=false,cpDtl={},ppDtlOpen=false,site={},bkOpen=true,bkFilter='all',logoDraft='';
 const ICON0=(document.querySelector('link[rel=icon]')||{}).href||'';
 let cdates={},cblocked={},bkP=null,bkAge=null,bkDate='',bkCalSt=null,bkData=null,bkOrder=null;
 const agesOf=p=>!p||!p.ages?[]:(Array.isArray(p.ages)?p.ages:Object.values(p.ages)).filter(x=>x&&x.a);
@@ -578,7 +581,7 @@ const cpFind=id=>cpMap[id]||cpList.find(x=>x.id===id)||null;
 function cpCardHTML(p,from){
   cpMap[p.id]=p;
   const id=esc(p.id),open=!!cpDtl[p.id],cl=cpCatLabel(p),f=from||'cust';
-  return `<div class="pcard2"><div class="pimg wm" onclick="openCprod('${id}','${f}')">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${cactsC(p)}<i class="wmk"></i></div><div class="pb2"><h4 onclick="openCprod('${id}','${f}')" style="cursor:pointer">${esc(p.t)}</h4>${cl?`<span class="chip" style="margin:0">${esc(cl)}</span>`:''}<button type="button" class="dtl" aria-expanded="${open}" onclick="toggleDtl('${id}')">DETAILS <i>▾</i></button><div class="dtlbox ${open?'':'hidden'}">${dtlHTML(p)}</div>${ctrlHTML(p)}</div></div>`;
+  return `<div class="pcard2"><div class="pimg wm" onclick="openCprod('${id}','${f}')">${p.cover?`<img src="${p.cover}" alt="${esc(p.t)}" loading="lazy" decoding="async">`:'<div class="noimg">VIVYAA</div>'}${cactsC(p)}<i class="wmk"></i></div><div class="pb2"><h4 onclick="openCprod('${id}','${f}')" style="cursor:pointer">${esc(p.t)}</h4>${p.code?`<div class="pcode">Code: ${esc(p.code)}</div>`:''}${cl?`<span class="chip" style="margin:0">${esc(cl)}</span>`:''}<button type="button" class="dtl" aria-expanded="${open}" onclick="toggleDtl('${id}')">DETAILS <i>▾</i></button><div class="dtlbox ${open?'':'hidden'}">${dtlHTML(p)}</div>${ctrlHTML(p)}</div></div>`;
 }
 function renderCpGrid(){
   const list=cpFiltered();
@@ -613,7 +616,7 @@ function updatePpFav(){
 function shareCprod(id,ev){
   if(ev)ev.stopPropagation();
   const p=cpFind(id);if(!p)return;
-  const url=location.href.split('#')[0]+'#c='+encodeURIComponent(id),text=p.t+' | '+CONFIG.shopName+' (Customize)';
+  const url=location.href.split('#')[0]+'#c='+encodeURIComponent(id),text=p.t+(p.code?' (Code: '+p.code+')':'')+' | '+CONFIG.shopName+' (Customize)';
   if(navigator.share){navigator.share({title:p.t,text,url}).catch(()=>{});return}
   const wa=()=>window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>alert('Link copied. You can paste it anywhere to share this design.')).catch(wa);
@@ -652,7 +655,7 @@ const ppUrls=()=>ppItems.map(x=>x.u);
 function openCprod(id,from){
   const p=cpFind(id);if(!p)return;
   cpFrom=from||'cust';cpCur=p;hideAll();$('cprodPage').classList.remove('hidden');window.scrollTo(0,0);
-  $('ppTitle').textContent=p.t||'';
+  $('ppTitle').textContent=p.t||'';$('ppCode').textContent=p.code?'Code: '+p.code:'';
   ppDtlOpen=false;$('ppDetails').innerHTML=dtlHTML(p);$('ppDetails').classList.add('hidden');$('ppDtlBtn').setAttribute('aria-expanded','false');
   renderPpCtrl();updatePpFav();
   ppItems=[];ppLast='';ppHasMore=false;ppBusy=false;
@@ -732,7 +735,7 @@ function startBooking(id){
   showBk(1);
   const t=new Date();bkCalSt={y:t.getFullYear(),m:t.getMonth()};
   const price=bkAge?'₹'+esc(bkAge.p):cpPrice(p.p);
-  $('bkSummary').innerHTML=`<b>${esc(p.t)}</b>${bkAge?`<br>Age: <b>${esc(bkAge.a)}</b>`:''}${price?`<br>Price: <b>${price}</b>`:''}<div class="enote"><p>${esc(cset.note1||'')}</p><p class="kn">${esc(cset.note2||'')}</p></div>`;
+  $('bkSummary').innerHTML=`<b>${esc(p.t)}</b>${p.code?' · Code: <b>'+esc(p.code)+'</b>':''}${bkAge?`<br>Age: <b>${esc(bkAge.a)}</b>`:''}${price?`<br>Price: <b>${price}</b>`:''}<div class="enote"><p>${esc(cset.note1||'')}</p><p class="kn">${esc(cset.note2||'')}</p></div>`;
   $('bkDateTxt').textContent='No date selected yet.';
   renderBkCal();
 }
@@ -777,7 +780,7 @@ async function bkPaid(){
     const r=await db.ref('cdates/'+d).transaction(cur=>{const n=Number(cur)||0;return n>=cap?undefined:n+1});
     if(!r.committed){alert('Sorry, this date has just been filled. Please choose another date. If you already paid, please contact us with your transaction ID.');showBk(1);return}
     const now=Date.now(),id='B'+now;
-    const o={id,ts:now,date:d,product:bkP.t,productId:bkP.id,age:bkAge?bkAge.a:'',price:bkAge?String(bkAge.p):String(bkP.p||''),adv:ADV,name:bkData.name,phone:bkData.phone,address:bkData.address,utr,status:'Advance details received - verify'};
+    const o={id,ts:now,date:d,product:bkP.t,code:bkP.code||'',productId:bkP.id,age:bkAge?bkAge.a:'',price:bkAge?String(bkAge.p):String(bkP.p||''),adv:ADV,name:bkData.name,phone:bkData.phone,address:bkData.address,utr,status:'Advance details received - verify'};
     await db.ref('cbookings/'+id).set(o);
     bkOrder=o;showBkDone(o);showBk(3);
   }catch(err){alert('The booking could not be saved. If you already paid, do not pay again. Please contact us with your transaction ID.')}
@@ -785,10 +788,10 @@ async function bkPaid(){
 }
 function showBkDone(o){
   $('bkDoneName').textContent=o.name;
-  $('bkDoneInfo').innerHTML=`Booking ID: <b>${esc(o.id)}</b><br>${esc(o.product)}${o.age?' · Age: '+esc(o.age):''}<br>Date: <b>${esc(longD(o.date))}</b><br>Advance paid: <b>₹${ADV}</b>`;
+  $('bkDoneInfo').innerHTML=`Booking ID: <b>${esc(o.id)}</b><br>${esc(o.product)}${o.code?' (Code: '+esc(o.code)+')':''}${o.age?' · Age: '+esc(o.age):''}<br>Date: <b>${esc(longD(o.date))}</b><br>Advance paid: <b>₹${ADV}</b>`;
   const w=waDigits(cset.wa),b=$('bkWa');
   if(w){
-    const t=`Hello Vivyaa Designer, I have booked a customization.\nBooking ID: ${o.id}\nProduct: ${o.product}${o.age?'\nAge: '+o.age:''}${o.price?'\nPrice: ₹'+o.price:''}\nDate: ${longD(o.date)}\nName: ${o.name}\nWhatsApp: ${o.phone}\nAddress: ${o.address}\nAdvance paid: ₹${ADV} (UPI Ref: ${o.utr})`;
+    const t=`Hello Vivyaa Designer, I have booked a customization.\nBooking ID: ${o.id}\nProduct: ${o.product}${o.code?' (Code: '+o.code+')':''}${o.age?'\nAge: '+o.age:''}${o.price?'\nPrice: ₹'+o.price:''}\nDate: ${longD(o.date)}\nName: ${o.name}\nWhatsApp: ${o.phone}\nAddress: ${o.address}\nAdvance paid: ₹${ADV} (UPI Ref: ${o.utr})`;
     b.href='https://wa.me/'+w+'?text='+encodeURIComponent(t);b.classList.remove('hidden');$('bkWaHint').classList.remove('hidden');
   }else{b.classList.add('hidden');$('bkWaHint').classList.add('hidden')}
 }
@@ -811,9 +814,14 @@ function openCustAdmin(){
   f['colYes'].value=cset.colYes||CDEF.colYes;f['colNo'].value=cset.colNo||CDEF.colNo;
   csCover=cset.cover||'';renderCsCover();
   logoDraft=site.logo||'';$('logoForm').elements['wm'].value=site.wm===false?'0':'1';renderLogoBox();
+}
+function openCprodAdmin(){
   if(!apEdit)apReset();
+  cpAdminReload();
+}
+function openBookAdmin(){
   if(!adCalSt){const t=new Date();adCalSt={y:t.getFullYear(),m:t.getMonth()}}
-  renderAdCal();cpAdminReload();startAdminBookings();
+  renderAdCal();startAdminBookings();renderBookings();
 }
 function renderCsCover(){
   $('csCoverBox').innerHTML=csCover?`<div class="pitem" style="width:190px;margin-bottom:8px"><img src="${csCover}" alt="" style="height:auto;max-height:240px;object-fit:contain"><div class="pb"><button type="button" class="outline" onclick="csCover='';renderCsCover()">✕ Remove</button></div></div>`:'';
@@ -877,10 +885,34 @@ $('cpPick').addEventListener('change',async e=>{
   }
   $('cpInfo').textContent='';
 });
+async function codeTaken(code){
+  if(products.some(p=>String(p.id||p.key).toLowerCase()===code.toLowerCase()))return true;
+  try{const s=await db.ref('cpcodes/'+ckey(code)).once('value');return s.exists()}catch(e){return false}
+}
+async function peekCode(){
+  let n=0;
+  try{const s=await db.ref('counters/vh').once('value');n=Number(s.val())||0}catch(e){}
+  for(let i=0;i<60;i++){n++;if(!(await codeTaken('VH'+n)))return 'VH'+n}
+  return 'VH'+(n+1);
+}
+async function allocCode(){
+  for(let i=0;i<60;i++){
+    const r=await db.ref('counters/vh').transaction(n=>(Number(n)||0)+1);
+    const code='VH'+r.snapshot.val();
+    if(!(await codeTaken(code)))return code;
+  }
+  throw new Error('code');
+}
+function prefillCode(input){
+  if(!isAdmin){input.value='';return}
+  input.value='Generating...';
+  peekCode().then(c=>{if(input.readOnly)input.value=c});
+}
 function apReset(){
   apEdit=null;apPhotos=[];apCover=null;apOrig=[];apLoading=false;
   $('cpForm').reset();$('apAges').innerHTML='';cpCatChange();
-  $('cpFormTitle').textContent='2. Add product';$('cpSave').textContent='Add product';$('cpCancel').classList.add('hidden');$('cpInfo').textContent='';
+  const cf=$('cpForm').elements['code'];cf.readOnly=true;prefillCode(cf);
+  $('cpFormTitle').textContent='Add product';$('cpSave').textContent='Add product';$('cpCancel').classList.add('hidden');$('cpInfo').textContent='';
   renderApGrid();
 }
 function cpCatChange(){$('cpSubBox').classList.toggle('hidden',$('cpCatSel').value!=='kids')}
@@ -897,7 +929,10 @@ function cpAdminLoad(first){
   }).catch(()=>{$('cpAdminList').innerHTML='<p class="muted">Could not load the products.</p>'});
 }
 function renderApList(){
-  $('cpAdminList').innerHTML=apList.map(p=>`<div class="order">${p.cover?`<img src="${p.cover}" alt="">`:''}<b>${esc(p.t)}</b> · ${esc(p.code||'no code')}${cpCatLabel(p)?` <span class="chip">${esc(cpCatLabel(p))}</span>`:''}<br><span class="muted">${p.n||0} photos · ${agesOf(p).length} ages</span><div style="margin-top:8px"><button onclick="apEditStart('${esc(p.id)}')">✎ Edit</button> <button class="outline" onclick="apColour('${esc(p.id)}')">Colour: ${p.colour==='no'?'Not available':'Available'} (tap to change)</button> <button class="outline" onclick="apDelete('${esc(p.id)}')">Delete</button></div><div style="clear:both"></div></div>`).join('')||'<p class="muted">No products yet. Add your first product above.</p>';
+  const q=($('cpSearch')?$('cpSearch').value:'').trim().toLowerCase();
+  const list=q?apList.filter(p=>String(p.t||'').toLowerCase().includes(q)||String(p.code||'').toLowerCase().includes(q)):apList;
+  $('cpCount').textContent='('+apList.length+(apMore?'+':'')+')';
+  $('cpAdminList').innerHTML=list.map(p=>`<div class="order">${p.cover?`<img src="${p.cover}" alt="">`:''}<b>${esc(p.t)}</b> · Code: <b>${esc(p.code||'-')}</b>${cpCatLabel(p)?` <span class="chip">${esc(cpCatLabel(p))}</span>`:''}<br><span class="muted">${p.n||0} photos · ${agesOf(p).length} ages</span><div style="margin-top:8px"><button onclick="apEditStart('${esc(p.id)}')">✎ Edit</button> <button class="outline" onclick="apColour('${esc(p.id)}')">Colour: ${p.colour==='no'?'Not available':'Available'} (tap to change)</button> <button class="outline" onclick="apDelete('${esc(p.id)}')">Delete</button></div><div style="clear:both"></div></div>`).join('')||`<p class="muted">${apList.length?'No product matches your search.':'No products yet. Add your first product above.'}</p>`;
   $('cpAdminMore').classList.toggle('hidden',!apMore);
 }
 function apColour(id){
@@ -914,7 +949,7 @@ function apDelete(id){
 function apEditStart(id){
   const p=apList.find(x=>x.id===id);if(!p)return;
   apReset();apEdit=id;
-  const f=$('cpForm').elements;f['t'].value=p.t||'';f['p'].value=p.p||'';f['d'].value=p.d||'';f['code'].value=p.code||'';f['cat'].value=p.cat||'';cpCatChange();f['sub'].value=p.sub||'';f['colour'].value=p.colour==='no'?'no':'yes';
+  const f=$('cpForm').elements;f['t'].value=p.t||'';f['p'].value=p.p||'';f['d'].value=p.d||'';f['code'].value=p.code||'';f['code'].readOnly=false;f['cat'].value=p.cat||'';cpCatChange();f['sub'].value=p.sub||'';f['colour'].value=p.colour==='no'?'no':'yes';
   agesOf(p).forEach(x=>addAgeRow(x.a,x.p));
   $('cpFormTitle').textContent='Edit product: '+(p.t||'');$('cpSave').textContent='Save changes';$('cpCancel').classList.remove('hidden');
   apLoading=true;$('cpInfo').textContent='Loading current photos...';
@@ -930,18 +965,22 @@ $('cpForm').onsubmit=async e=>{
   e.preventDefault();
   if(apLoading){alert('Photos are still loading. Please wait a moment and try again.');return}
   const f=new FormData(e.target),btn=$('cpSave'),label=btn.textContent;
-  const t=String(f.get('t')||'').trim(),code=String(f.get('code')||'').trim(),cat=String(f.get('cat')||''),sub=cat==='kids'?String(f.get('sub')||''):'';
+  const t=String(f.get('t')||'').trim(),code0=String(f.get('code')||'').trim(),cat=String(f.get('cat')||''),sub=cat==='kids'?String(f.get('sub')||''):'';
   if(!t){alert('Please enter the product name.');return}
-  if(!code){alert('Please enter a product code.');return}
+  if(apEdit&&!code0){alert('Please enter a product code.');return}
   if(!cat){alert('Please select a category.');return}
   if(cat==='kids'&&!sub){alert('Please select the Kids sub-category (Girl Baby or Boy Baby).');return}
   const ages=[...document.querySelectorAll('#apAges .srow')].map(r=>({a:r.querySelector('.ag').value.trim(),p:r.querySelector('.ap').value.trim()})).filter(x=>x.a);
   for(const x of ages){if(!(numP(x.p)>0)){alert('Please enter the price for age "'+x.a+'".');return}x.p=String(numP(x.p))}
-  const id=apEdit||('P'+Date.now()),old=apList.find(x=>x.id===apEdit),ck=ckey(code);
+  const id=apEdit||('P'+Date.now()),old=apList.find(x=>x.id===apEdit);let code=code0,ck='';
   btn.disabled=true;btn.textContent='Saving... please wait';
   try{
-    const ex=await db.ref('cpcodes/'+ck).once('value');
-    if(ex.exists()&&ex.val()!==id){alert('This product code is already used. Please use a different code.');return}
+    if(!apEdit){code=await allocCode();$('cpForm').elements['code'].value=code}
+    ck=ckey(code);
+    if(apEdit){
+      const ex=await db.ref('cpcodes/'+ck).once('value');
+      if((ex.exists()&&ex.val()!==id)||products.some(p=>String(p.id||p.key).toLowerCase()===code.toLowerCase())){alert('This product code is already used. Please use a different code.');return}
+    }
     const keep=new Set(apPhotos.filter(x=>x.k).map(x=>x.k));
     for(const k of apOrig){if(!keep.has(k))await db.ref('cpphotos/'+id+'/'+k).remove()}
     const fresh=apPhotos.filter(x=>!x.k);
@@ -975,13 +1014,18 @@ const fmtDT=ts=>new Date(Number(ts)).toLocaleString('en-IN',{day:'2-digit',month
 function toggleBkList(){
   bkOpen=!bkOpen;$('bkAdminList').classList.toggle('hidden',!bkOpen);$('bkToggle').setAttribute('aria-expanded',bkOpen?'true':'false');
 }
+function setBkFilter(k){bkFilter=k;renderBookings()}
 function renderBookings(){
   const el=$('bkAdminList');if(!el)return;
+  const pend=bookings.filter(b=>!b.confirmed).length;
   $('bkToggleTxt').textContent='Bookings List ('+bookings.length+')';
-  el.innerHTML=bookings.map(b=>{
+  const tb=$('bkTabBtn');if(tb)tb.textContent='Bookings'+(pend?' ('+pend+' new)':'');
+  $('bkFilters').innerHTML=[['all','All ('+bookings.length+')'],['new','New ('+pend+')'],['done','Confirmed ('+(bookings.length-pend)+')']].map(x=>`<button type="button" class="${bkFilter===x[0]?'on':''}" onclick="setBkFilter('${x[0]}')">${x[1]}</button>`).join('');
+  const list=bookings.filter(b=>bkFilter==='all'||(bkFilter==='new'?!b.confirmed:!!b.confirmed));
+  el.innerHTML=list.map(b=>{
     const log=Object.keys(b.waLog||{}).sort((x,y)=>Number(y)-Number(x)),n=Number(b.waCount)||log.length;
-    return `<div class="order"><b>${esc(b.product)}</b>${b.age?' · Age: <b>'+esc(b.age)+'</b>':''}${b.price?' · ₹'+esc(b.price):''}<p>Booking: ${esc(b.id)} · Date: <b>${esc(longD(b.date))}</b></p><p><b>Customer:</b> ${esc(b.name)} · ${esc(b.phone)}</p><p><b>Address:</b> ${esc(b.address)}</p><p><b>Advance ₹${esc(b.adv||ADV)} · UPI Ref (UTR):</b> ${esc(b.utr||'-')}</p><p><b>Status:</b> ${b.confirmed?'✔ Advance confirmed':esc(b.status)}</p>${b.confirmed?`<p class="wainfo"><b>WhatsApp opened: ${n} time${n===1?'':'s'}</b>${n?'':' (not opened yet)'}${log.length?'<br><span class="muted">'+log.map(k=>fmtDT(k)).map(esc).join('<br>')+'</span>':''}<br><span class="muted">"Opened" means the WhatsApp link was opened from this panel. Delivery cannot be verified.</span></p><button onclick="bkWaCustomer('${esc(b.id)}')">WhatsApp customer</button> `:`<button onclick="bkConfirm('${esc(b.id)}')">✔ Advance received - Confirm</button> `}<button class="outline" onclick="bkDelete('${esc(b.id)}')">Delete booking</button></div>`;
-  }).join('')||'<p class="muted">No bookings yet.</p>';
+    return `<div class="order"><b>${esc(b.product)}</b>${b.code?' · Code: <b>'+esc(b.code)+'</b>':''}${b.age?' · Age: <b>'+esc(b.age)+'</b>':''}${b.price?' · ₹'+esc(b.price):''}<p>Booking: ${esc(b.id)} · Date: <b>${esc(longD(b.date))}</b></p><p><b>Customer:</b> ${esc(b.name)} · ${esc(b.phone)}</p><p><b>Address:</b> ${esc(b.address)}</p><p><b>Advance ₹${esc(b.adv||ADV)} · UPI Ref (UTR):</b> ${esc(b.utr||'-')}</p><p><b>Status:</b> ${b.confirmed?'✔ Advance confirmed':esc(b.status)}</p>${b.confirmed?`<p class="wainfo"><b>WhatsApp opened: ${n} time${n===1?'':'s'}</b>${n?'':' (not opened yet)'}${log.length?'<br><span class="muted">'+log.map(k=>fmtDT(k)).map(esc).join('<br>')+'</span>':''}<br><span class="muted">"Opened" means the WhatsApp link was opened from this panel. Delivery cannot be verified.</span></p><button onclick="bkWaCustomer('${esc(b.id)}')">WhatsApp customer</button> `:`<button onclick="bkConfirm('${esc(b.id)}')">✔ Advance received - Confirm</button> `}<button class="outline" onclick="bkDelete('${esc(b.id)}')">Delete booking</button></div>`;
+  }).join('')||'<p class="muted">No bookings here.</p>';
 }
 function bkConfirm(id){
   if(!confirm('Have you received the ₹'+ADV+' advance in your UPI app?'))return;
@@ -989,7 +1033,7 @@ function bkConfirm(id){
 }
 function bkWaCustomer(id){
   const b=bookings.find(x=>x.id===id);if(!b)return;
-  const t=`Hello ${b.name}, thank you for booking with ${CONFIG.shopName}! 🙏\n\nYour advance of ₹${b.adv||ADV} is confirmed.\n\nBooking ID: ${b.id}\nProduct: ${b.product}${b.age?'\nAge: '+b.age:''}\nDate: ${longD(b.date)}\n\nWe will contact you shortly with the next steps. Thank you!`;
+  const t=`Hello ${b.name}, thank you for booking with ${CONFIG.shopName}! 🙏\n\nYour advance of ₹${b.adv||ADV} is confirmed.\n\nBooking ID: ${b.id}\nProduct: ${b.product}${b.code?' (Code: '+b.code+')':''}${b.age?'\nAge: '+b.age:''}\nDate: ${longD(b.date)}\n\nWe will contact you shortly with the next steps. Thank you!`;
   window.open('https://wa.me/'+waDigits(b.phone)+'?text='+encodeURIComponent(t),'_blank');
   db.ref('cbookings/'+id+'/waCount').transaction(c=>(Number(c)||0)+1);
   db.ref('cbookings/'+id+'/waLog/'+Date.now()).set(true);
@@ -1047,7 +1091,7 @@ function renderFav(){
 function shareProduct(k,ev){
   if(ev)ev.stopPropagation();
   const p=products.find(x=>x.key===k);if(!p)return;
-  const url=location.href.split('#')[0]+'#p='+encodeURIComponent(k),text=p.name+' - ₹'+eff(p)+' | '+CONFIG.shopName;
+  const url=location.href.split('#')[0]+'#p='+encodeURIComponent(k),text=p.name+' (Code: '+(p.id||p.key)+') - ₹'+eff(p)+' | '+CONFIG.shopName;
   if(navigator.share){navigator.share({title:p.name,text,url}).catch(()=>{});return}
   const wa=()=>window.open('https://wa.me/?text='+encodeURIComponent(text+'\n'+url),'_blank');
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(()=>alert('Link copied. You can paste it anywhere to share this product.')).catch(wa);
@@ -1095,7 +1139,7 @@ function openProduct(key){
   cur=p;curSize=null;
   hideAll();$('detail').classList.remove('hidden');window.scrollTo(0,0);
   $('dName').textContent=p.name;
-  $('dCat').textContent='Vivyaa Designer'+(p.cat?' · '+catLabel(p.cat):'');
+  $('dCat').textContent='Vivyaa Designer'+(p.cat?' · '+catLabel(p.cat):'')+' · Code: '+(p.id||p.key);
   setRate();startReviews(p.key);updateDetailFav();
   $('dPrice').innerHTML=`${priceHTML(p)} <span class="muted">${shipTxt(p)}</span>`;
   $('dDetails').textContent=p.details||'';
@@ -1268,7 +1312,7 @@ async function submitPayment(){
 function showSuccess(o){
   hideAll();$('success').classList.remove('hidden');window.scrollTo(0,0);
   $('sName').textContent=o.customer;
-  $('sInfo').innerHTML=`Order ID: <b>${esc(o.id)}</b><br>${esc(o.product)} · Size: ${esc(o.size)}<br>${o.giftCode?`<br>Gift card applied: ₹${esc(Math.min(o.giftValue,o.subtotal))}`:''}<br>Amount paid: <b>₹${esc(o.total)}</b>`;
+  $('sInfo').innerHTML=`Order ID: <b>${esc(o.id)}</b><br>${esc(o.product)} (Code: ${esc(o.code)}) · Size: ${esc(o.size)}<br>${o.giftCode?`<br>Gift card applied: ₹${esc(Math.min(o.giftValue,o.subtotal))}`:''}<br>Amount paid: <b>₹${esc(o.total)}</b>`;
   const w=String(CONFIG.shopWhatsApp||'').replace(/\D/g,'');
   const b=$('sWa');
   if(w){
@@ -1290,7 +1334,7 @@ function doLogin(){
     .catch(()=>{$('lerr').textContent='Wrong email or password.'});
 }
 function doLogout(){auth.signOut().then(showStore)}
-function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage');$('giftTab').classList.toggle('hidden',t!=='gift');$('custTab').classList.toggle('hidden',t!=='cust');if(t==='cust')openCustAdmin()}
+function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage');$('giftTab').classList.toggle('hidden',t!=='gift');$('custTab').classList.toggle('hidden',t!=='cust');$('cprodTab').classList.toggle('hidden',t!=='cprod');$('bookTab').classList.toggle('hidden',t!=='book');if(t==='cust')openCustAdmin();if(t==='cprod')openCprodAdmin();if(t==='book')openBookAdmin();if(t==='manage'&&!editKey)prefillCode($('productForm').elements['code'])}
 function waNum(m){m=String(m).replace(/\D/g,'');return m.length===10?'91'+m:m}
 function waMsg(o){
   return `Hello ${o.customer}, thank you for ordering from ${CONFIG.shopName}! 🙏\n\nYour payment of ₹${o.total} is confirmed.\n\nOrder ID: ${o.id}\nProduct: ${o.product} (${o.code})\nSize: ${o.size}\nDelivery address: ${o.address}\n\nYour order will be delivered in 5-7 days.\nThank you for shopping with us!`;
@@ -1431,7 +1475,7 @@ function shrinkSrc(src,max,q){
 }
 function resetFormUI(){
   editKey=null;photosLoading=false;photoList=[];
-  const f=$('productForm');f.reset();f.elements['code'].readOnly=false;
+  const f=$('productForm');f.reset();f.elements['code'].readOnly=true;prefillCode(f.elements['code']);
   $('sizeRows').innerHTML='';$('sellPrev').textContent='';$('photoInfo').textContent='';
   $('formTitle').textContent='Add Product';$('addBtn').textContent='Add Product';
   $('cancelEdit').classList.add('hidden');
@@ -1465,15 +1509,20 @@ $('productForm').onsubmit=async e=>{
   const form=e.target,f=new FormData(form),btn=$('addBtn'),editing=editKey,label=btn.textContent;
   const discount=Math.round(Number(f.get('discount')||0));
   if(discount<0||discount>90){alert('Discount must be between 0 and 90 %.');return}
-  const code=String(f.get('code')||'').trim()||(editing?String((products.find(x=>x.key===editing)||{}).id||editing):'');
-  if(!code){alert('Please enter a product code.');return}
-  if(products.some(x=>x.key!==editing&&String(x.id||x.key).toLowerCase()===code.toLowerCase())){alert('This product code is already used. Use a different code.');return}
-  const key=editing||code.replace(/[.#$\[\]\/\s]/g,'-');
+  const code0=String(f.get('code')||'').trim();
+  if(editing&&!code0){alert('Please enter a product code.');return}
+  if(editing&&products.some(x=>x.key!==editing&&String(x.id||x.key).toLowerCase()===code0.toLowerCase())){alert('This product code is already used. Use a different code.');return}
   btn.disabled=true;btn.textContent='Saving... please wait';
+  let code=code0,key=editing;
   try{
-    if(!editing){
+    if(editing){
+      const cx=await db.ref('cpcodes/'+ckey(code)).once('value');
+      if(cx.exists()){alert('This product code is already used by a Customize product. Use a different code.');return}
+    }else{
+      code=await allocCode();$('productForm').elements['code'].value=code;
+      key=code.replace(/[.#$\[\]\/\s]/g,'-');
       const ex=await db.ref('products/'+key).once('value');
-      if(ex.exists()){alert('This product code is already used. Use a different code.');return}
+      if(ex.exists()){alert('This product code is already used. Please try again.');return}
     }
     const old=editing?sizesOf(products.find(x=>x.key===editing)):[];
     const sizes=[...document.querySelectorAll('#sizeRows .srow')].map(r=>{
