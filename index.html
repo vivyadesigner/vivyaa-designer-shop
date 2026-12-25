@@ -153,14 +153,20 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 .wainfo{font-size:13px;background:#faf6ec;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
 .empty{grid-column:1/-1;text-align:center;color:#8a7a58;padding:30px 10px}
 .pcode{font-size:12px;color:#8a7a58;letter-spacing:.5px;margin:2px 0}
+.sbar{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto 22px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 14px;box-shadow:0 6px 18px #3b2e1c12}
+.sbar span{color:var(--goldd);font-size:18px}
+.sbar input{border:0!important;margin:0!important;background:transparent!important;outline:0;padding:12px 4px!important;box-shadow:none!important;flex:1;font:inherit;min-width:0;border-radius:0!important}
+.sbar.home,.sbar.home input{cursor:pointer}.sbar.big{margin-bottom:18px}
+.sbar .sclear{padding:4px 10px;background:none;color:#8a7a58;box-shadow:none;border:0;font-size:16px}.sbar .sclear:hover{transform:none;box-shadow:none}
+#searchInput::-webkit-search-cancel-button,#searchInput::-webkit-search-decoration{-webkit-appearance:none;display:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){.bn{font-size:21px;letter-spacing:5px}.hlogo{width:170px;height:165px}.panel{padding:16px}}
-</style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button><button class="hbtn hidden" id="hCust" onclick="goCust()">Customize</button><button class="hbtn" id="hFav" onclick="openFav()">&#9825; Favourites <span id="favN"></span></button></div></header>
+</style></head><body><header><div class="brand" onclick="showStore()"><div class="lm"></div><div><div class="bn">VIVYAA</div><div class="bs">Designer</div></div></div><div class="hnav"><button class="hbtn" id="hSearch" onclick="openSearch()" aria-label="Search">&#128269; Search</button><button class="hbtn" onclick="goCat('all')">Home</button><button class="hbtn" onclick="goCat('girls',1)">Girls</button><button class="hbtn" onclick="goCat('boys',1)">Boys</button><button class="hbtn" onclick="goCat('kids',1)">Kids</button><button class="hbtn hidden" id="hCust" onclick="goCust()">Customize</button><button class="hbtn" id="hFav" onclick="openFav()">&#9825; Favourites <span id="favN"></span></button></div></header>
 <div id="storeTop"><section class="hero"><div class="hlogo"></div><h1>Designer Wear for Every Occasion</h1><p>Where Style Meets Your Imagination</p><button class="cta" onclick="document.getElementById('store').scrollIntoView({behavior:'smooth'})">Shop the Collection</button></section><div class="trust"><span>Girls · Boys · Kids</span><span>Easy UPI Payment</span><span>Delivery in 5-7 Days</span></div></div>
 <main class="wrap">
-<section id="store"><div id="catTabs" class="tabs"></div><div id="catTiles" class="tiles hidden"></div><div id="custWrap" class="hidden"><div id="custList" class="cposts"></div></div><div id="newWrap" class="hidden"><div class="sec"><span class="eyebrow">Just In</span><h2>New Arrivals</h2><i class="orn"></i></div><div id="newRow" class="hrow"></div></div><div id="products"></div></section>
+<section id="store"><div class="sbar home" onclick="openSearch()"><span>&#128269;</span><input id="homeSearch" placeholder="Search products or codes (shop and Customize)" readonly aria-label="Search"></div><div id="catTabs" class="tabs"></div><div id="catTiles" class="tiles hidden"></div><div id="custWrap" class="hidden"><div id="custList" class="cposts"></div></div><div id="newWrap" class="hidden"><div class="sec"><span class="eyebrow">Just In</span><h2>New Arrivals</h2><i class="orn"></i></div><div id="newRow" class="hrow"></div></div><div id="products"></div></section>
 
-<section id="detail" class="panel wide hidden"><button class="outline" onclick="showStore()" style="margin-bottom:18px">&larr; Back to collection</button>
+<section id="detail" class="panel wide hidden"><button class="outline" onclick="detailBack()" style="margin-bottom:18px">&larr; Back</button>
 <div class="dgrid"><div><div class="sliderwrap wm"><div id="slider" class="slider"></div><i class="wmk"></i><button class="nav prev" onclick="slide(-1)">&lsaquo;</button><button class="nav next" onclick="slide(1)">&rsaquo;</button></div><div id="dots" class="dots"></div></div>
 <div class="dinfo"><span class="eyebrow" id="dCat" style="text-align:left">Vivyaa Designer</span><h2 id="dName"></h2><div id="dRate" class="rate"></div><div class="dprice" id="dPrice"></div><div class="dacts"><button type="button" class="outline" id="dFav" onclick="toggleFav(cur&&cur.key)">&#9825; Save to favourites</button><button type="button" class="outline" onclick="shareProduct(cur&&cur.key)">&#10548; Share</button></div><p id="dDetails" class="ddet"></p>
 <div id="sizeBox"></div><p id="soldMsg" class="sold-note hidden">SOLD OUT</p>
@@ -208,6 +214,11 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <div id="bkStep3" class="hidden"><div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" width="52" height="52"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>Thank you, <span id="bkDoneName"></span>!</h2><p><b>Your booking is received.</b><br>Vivyaa Designer will contact you within 24 hours.</p><p id="bkDoneInfo"></p>
 <a id="bkWa" class="cpbtn hidden" target="_blank" rel="noopener">CONTINUE TO WHATSAPP</a><p id="bkWaHint" class="muted hidden" style="margin-top:10px">Please press Send in WhatsApp so that we receive your details.</p><div style="margin-top:18px"><button onclick="showStore()">Back to Home</button></div></div>
 </div></section>
+<section id="searchPage" class="hidden"><button class="outline" onclick="showStore()">&larr; Back</button><div class="sec"><span class="eyebrow">Find your design</span><h2>Search</h2><i class="orn"></i></div>
+<div class="sbar big"><span>&#128269;</span><input id="searchInput" type="search" placeholder="Search by product name or code" autocomplete="off" oninput="searchTyped()" aria-label="Search products"><button type="button" class="sclear" onclick="clearSearch()" aria-label="Clear">&#10005;</button></div>
+<div id="searchTabs" class="tabs"></div><p id="searchMsg" class="muted" style="text-align:center"></p>
+<h3 id="srShopH" class="favh hidden">Shop products</h3><div id="srShop" class="grid"></div>
+<h3 id="srCustH" class="favh hidden">Customize designs</h3><div id="srCust" class="cpgrid"></div></section>
 <section id="login" class="panel hidden"><h2>Admin Login</h2><label>Email</label><input id="lemail" type="email" autocomplete="username"><label>Password</label><input id="lpass" type="password" autocomplete="current-password"><button onclick="doLogin()">Login</button> <button class="outline" onclick="showStore()">Back</button><p id="lerr" class="muted"></p></section>
 
 <section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize Settings</button><button onclick="tab('cprod')">Customize Products</button><button onclick="tab('book')" id="bkTabBtn">Bookings</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
@@ -224,13 +235,13 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label>Message when the same colour is available</label><input name="colYes" maxlength="150">
 <label>Message when the same colour is not available</label><input name="colNo" maxlength="250">
 <label>Bookings allowed per date</label><input name="cap" type="number" min="1" value="1">
-<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers can book dates up to 100 days from today.</p>
+<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers see dates from today up to 90 days ahead. You can block or unblock dates up to 6 months ahead.</p>
 <label>Shop WhatsApp number (used by the CONTINUE TO WHATSAPP button)</label><input name="wa" inputmode="numeric" placeholder="9876543210">
 <button id="csSave">Save settings</button></form>
 </div>
 <div id="cprodTab" class="hidden"><h3 id="cpFormTitle">Add product</h3>
 <form id="cpForm"><label>Product name *</label><input name="t" maxlength="100" placeholder="Product name">
-<label>Product code (created automatically: VH1, VH2, VH3 ...)</label><input name="code" maxlength="40" readonly>
+<label>Product code (created automatically: VD1, VD2, VD3 ...)</label><input name="code" maxlength="40" readonly>
 <label>Category *</label><select name="cat" id="cpCatSel" onchange="cpCatChange()"><option value="">Select category</option><option value="boys">Boys</option><option value="girls">Girls</option><option value="kids">Kids</option></select>
 <div id="cpSubBox" class="hidden"><label>Kids sub-category *</label><select name="sub"><option value="">Select</option><option value="girlbaby">Girl Baby</option><option value="boybaby">Boy Baby</option></select></div>
 <label>Same colour availability (shown after the customer picks an age)</label><select name="colour"><option value="yes">Same Colour Available</option><option value="no">Same Colour Not Available</option></select>
@@ -239,7 +250,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label style="margin-top:14px">Price (only if this product has no ages)</label><input name="p" maxlength="30" placeholder="Example: 1200">
 <label>Product photos (add as many as you want)</label><div id="cpGridA" class="pgrid"></div><input id="cpPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('cpPick').click()">+ Add photos</button><p id="cpHelp" class="muted" style="margin:6px 0 0"></p><p id="cpInfo" class="muted" style="margin:2px 0 10px"></p>
 <button id="cpSave">Add product</button> <button type="button" id="cpCancel" class="outline hidden" onclick="apReset()">Cancel edit</button></form>
-<h3 style="margin-top:30px">Your Customize products <span id="cpCount" class="muted"></span></h3><input id="cpSearch" placeholder="Search by product name or code" oninput="renderApList()"><div id="cpAdminList"></div><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
+<h3 style="margin-top:30px">Your Customize products <span id="cpCount" class="muted"></span></h3><input id="cpSearch" placeholder="Search by product name or code" oninput="renderApList()"><div id="cpAdminList"></div><p style="text-align:center"><button class="outline" onclick="adRebuildIndex()">Rebuild website search list</button></p><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
 </div>
 <div id="bookTab" class="hidden"><h3>Bookings</h3><div id="bkFilters" class="tabs"></div><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="true"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList"></div>
 <h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
@@ -330,7 +341,7 @@ if(ready){
 }
 
 // ===== Navigation =====
-function hideAll(){if(revRef){revRef.off();revRef=null};['storeTop','store','detail','checkout','success','admin','login','custPage','cprodPage','bkPage','favPage'].forEach(x=>$(x).classList.add('hidden'))}
+function hideAll(){if(revRef){revRef.off();revRef=null};['storeTop','store','detail','checkout','success','admin','login','custPage','cprodPage','bkPage','favPage','searchPage'].forEach(x=>$(x).classList.add('hidden'))}
 function showStore(){hideAll();$('storeTop').classList.remove('hidden');$('store').classList.remove('hidden');window.scrollTo(0,0)}
 
 // ===== Store =====
@@ -537,6 +548,7 @@ function setCpCat(k){cpCat=k;cpSub='all';cpFilterChanged()}
 function setCpSub(k){cpSub=k;cpFilterChanged()}
 function backToCust(){
   if(cpFrom==='fav'){openFav();return}
+  if(cpFrom==='search'){showSearchBack();return}
   if(!cpLoaded){openCust();return}
   hideAll();$('custPage').classList.remove('hidden');window.scrollTo(0,0);cpCur=null;
   if(cpOpen)renderCpGrid();
@@ -591,6 +603,7 @@ function renderCpGrid(){
 function rerenderCp(){
   if(!$('cprodPage').classList.contains('hidden')&&cpCur)renderPpCtrl();
   else if(!$('favPage').classList.contains('hidden'))renderFavc();
+  else if(!$('searchPage').classList.contains('hidden'))renderSearchRes();
   else renderCpGrid();
 }
 // ----- favourites and share for Customize products -----
@@ -695,14 +708,18 @@ function loadPphotos(first){
 }
 
 // ===== Calendar (shared by customer and admin) =====
+const addMonthsISO=n=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth()+n,last=new Date(y,m+1,0).getDate(),x=new Date(y,m,Math.min(t.getDate(),last));return iso(x.getFullYear(),x.getMonth(),x.getDate())};
+const winMax=mode=>mode==='c'?addDaysISO(90):addMonthsISO(6);
 function calHTML(st,mode){
   const lead=new Date(st.y,st.m,1).getDay(),n=new Date(st.y,st.m+1,0).getDate(),cap=capOf();
-  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=addDaysISO(mode==='c'?100:150);
+  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=winMax(mode);
   let cells='';for(let i=0;i<lead;i++)cells+='<i></i>';
   for(let d=1;d<=n;d++){
-    const k=iso(st.y,st.m,d),cnt=Number(cdates[k]||0),blk=!!cblocked[k],full=cnt>=cap;
+    const k=iso(st.y,st.m,d);
+    if(k>maxD){cells+='<i></i>';continue}
+    const cnt=Number(cdates[k]||0),blk=!!cblocked[k],full=cnt>=cap;
     let cls,click='',lab='';
-    if(k<minD||k>maxD)cls='dis';
+    if(k<minD)cls='dis';
     else if(blk||full){cls='red';if(mode==='a')click=` onclick="adToggle('${k}')"`;lab=mode==='c'?(blk?'Closed':'Booked'):''}
     else{cls='green'+(mode==='c'&&bkDate===k?' sel':'');click=mode==='c'?` onclick="bkPick('${k}')"`:` onclick="adToggle('${k}')"`}
     cells+=`<div class="cal-d ${cls}"${click}>${d}${lab?`<small>${lab}</small>`:''}${mode==='a'&&(cnt||blk)?`<small>${blk?'🚫':cnt+'/'+cap}</small>`:''}</div>`;
@@ -712,9 +729,9 @@ function calHTML(st,mode){
 function calNav(mode,dlt){
   const st=mode==='c'?bkCalSt:adCalSt;if(!st)return;
   let m=st.m+dlt,y=st.y;if(m<0){m=11;y--}if(m>11){m=0;y++}
-  const t=new Date(),cur=t.getFullYear()*12+t.getMonth(),mx=new Date();mx.setDate(mx.getDate()+(mode==='c'?100:150));
+  const t=new Date(),cur=t.getFullYear()*12+t.getMonth(),mxs=winMax(mode),mx=Number(mxs.slice(0,4))*12+Number(mxs.slice(5,7))-1;
   const want=y*12+m;
-  if(want<cur||want>mx.getFullYear()*12+mx.getMonth())return;
+  if(want<cur||want>mx)return;
   st.y=y;st.m=m;if(mode==='c')renderBkCal();else renderAdCal();
 }
 function renderBkCal(){if(bkCalSt&&$('bkCal'))$('bkCal').innerHTML=calHTML(bkCalSt,'c')}
@@ -739,7 +756,10 @@ function startBooking(id){
   $('bkDateTxt').textContent='No date selected yet.';
   renderBkCal();
 }
-function bkPick(k){bkDate=k;$('bkDateTxt').innerHTML='Selected date: <b>'+longD(k)+'</b>';renderBkCal()}
+function bkPick(k){
+  if(k<addDaysISO(minOf())||k>addDaysISO(90)||cblocked[k]||Number(cdates[k]||0)>=capOf())return;
+  bkDate=k;$('bkDateTxt').innerHTML='Selected date: <b>'+longD(k)+'</b>';renderBkCal();
+}
 function bkBackClick(){
   if(!$('bkStep2').classList.contains('hidden')){showBk(1);return}
   backToCust();
@@ -747,6 +767,7 @@ function bkBackClick(){
 $('bkForm').onsubmit=e=>{
   e.preventDefault();
   if(!bkDate){alert('Please choose a date from the calendar.');return}
+  if(bkDate<addDaysISO(minOf())||bkDate>addDaysISO(90)){alert('This date is not available. Please choose another date.');bkDate='';renderBkCal();return}
   const f=new FormData(e.target),name=String(f.get('name')||'').trim(),address=String(f.get('address')||'').trim(),phone=String(f.get('phone')||'').replace(/\D/g,'');
   if(!name||!address){alert('Please fill your name and address.');return}
   if(!/^\d{10}$/.test(phone)){alert('Please enter a 10-digit WhatsApp number.');return}
@@ -773,6 +794,7 @@ async function bkPaid(){
   const utr=$('bkUtr').value.trim();
   if(!/^[A-Za-z0-9]{8,30}$/.test(utr)){alert('Please enter the UPI transaction ID (UTR) shown in your payment app after paying.');return}
   const btn=$('bkPaidBtn'),d=bkDate,cap=capOf();
+  if(d<addDaysISO(minOf())||d>addDaysISO(90)){alert('Sorry, this date is not available for booking. Please choose another date.');showBk(1);return}
   btn.disabled=true;btn.textContent='Please wait...';
   try{
     const bl=await db.ref('cblocked/'+d).once('value');
@@ -889,29 +911,35 @@ async function codeTaken(code){
   if(products.some(p=>String(p.id||p.key).toLowerCase()===code.toLowerCase()))return true;
   try{const s=await db.ref('cpcodes/'+ckey(code)).once('value');return s.exists()}catch(e){return false}
 }
-async function peekCode(){
-  let n=0;
-  try{const s=await db.ref('counters/vh').once('value');n=Number(s.val())||0}catch(e){}
-  for(let i=0;i<60;i++){n++;if(!(await codeTaken('VH'+n)))return 'VH'+n}
-  return 'VH'+(n+1);
+async function peekCode(pre){
+  const node='counters/'+pre.toLowerCase();
+  return (async()=>{
+    let n=0;
+    try{const s=await db.ref(node).once('value');n=Number(s.val())||0}catch(e){}
+    for(let i=0;i<60;i++){n++;if(!(await codeTaken(pre+n)))return pre+n}
+    return pre+(n+1);
+  })();
 }
-async function allocCode(){
-  for(let i=0;i<60;i++){
-    const r=await db.ref('counters/vh').transaction(n=>(Number(n)||0)+1);
-    const code='VH'+r.snapshot.val();
-    if(!(await codeTaken(code)))return code;
-  }
-  throw new Error('code');
+async function allocCode(pre){
+  const node='counters/'+pre.toLowerCase();
+  return (async()=>{
+    for(let i=0;i<60;i++){
+      const r=await db.ref(node).transaction(n=>(Number(n)||0)+1);
+      const code=pre+r.snapshot.val();
+      if(!(await codeTaken(code)))return code;
+    }
+    throw new Error('code');
+  })();
 }
-function prefillCode(input){
+function prefillCode(input,pre){
   if(!isAdmin){input.value='';return}
   input.value='Generating...';
-  peekCode().then(c=>{if(input.readOnly)input.value=c});
+  peekCode(pre).then(c=>{if(input.readOnly)input.value=c});
 }
 function apReset(){
   apEdit=null;apPhotos=[];apCover=null;apOrig=[];apLoading=false;
   $('cpForm').reset();$('apAges').innerHTML='';cpCatChange();
-  const cf=$('cpForm').elements['code'];cf.readOnly=true;prefillCode(cf);
+  const cf=$('cpForm').elements['code'];cf.readOnly=true;prefillCode(cf,'VD');
   $('cpFormTitle').textContent='Add product';$('cpSave').textContent='Add product';$('cpCancel').classList.add('hidden');$('cpInfo').textContent='';
   renderApGrid();
 }
@@ -924,7 +952,7 @@ function cpAdminLoad(first){
   q.once('value').then(s=>{
     const arr=[];s.forEach(ch=>{arr.push(Object.assign({id:ch.key},ch.val()))});
     const items=(first?arr:arr.filter(x=>x.id!==apOldest)).reverse();
-    apList=apList.concat(items);if(items.length)apOldest=items[items.length-1].id;
+    apList=apList.concat(items);if(items.length)apOldest=items[items.length-1].id;reindexList(items);
     apMore=arr.length===(first?20:21);renderApList();
   }).catch(()=>{$('cpAdminList').innerHTML='<p class="muted">Could not load the products.</p>'});
 }
@@ -943,7 +971,7 @@ function apColour(id){
 function apDelete(id){
   if(!confirm('Delete this product and all its photos?'))return;
   const p=apList.find(x=>x.id===id),jobs=[db.ref('cprods/'+id).remove(),db.ref('cpphotos/'+id).remove()];
-  if(p&&p.code)jobs.push(db.ref('cpcodes/'+ckey(p.code)).remove());
+  if(p&&p.code)jobs.push(db.ref('cpcodes/'+ckey(p.code)).remove());jobs.push(db.ref('cpindex/'+id).remove());cpIndex=null;
   Promise.all(jobs).then(()=>{if(apEdit===id)apReset();cpAdminReload()}).catch(()=>alert('Could not delete.'));
 }
 function apEditStart(id){
@@ -975,7 +1003,7 @@ $('cpForm').onsubmit=async e=>{
   const id=apEdit||('P'+Date.now()),old=apList.find(x=>x.id===apEdit);let code=code0,ck='';
   btn.disabled=true;btn.textContent='Saving... please wait';
   try{
-    if(!apEdit){code=await allocCode();$('cpForm').elements['code'].value=code}
+    if(!apEdit){code=await allocCode('VD');$('cpForm').elements['code'].value=code}
     ck=ckey(code);
     if(apEdit){
       const ex=await db.ref('cpcodes/'+ck).once('value');
@@ -994,6 +1022,7 @@ $('cpForm').onsubmit=async e=>{
     if(old)await db.ref('cprods/'+id).update(data);
     else await db.ref('cprods/'+id).set(Object.assign(data,{created:Date.now()}));
     await db.ref('cpcodes/'+ck).set(id);
+    await db.ref('cpindex/'+id).set({t,code,cat,sub});cpIndex=null;
     if(old&&old.code&&ckey(old.code)!==ck)await db.ref('cpcodes/'+ckey(old.code)).remove();
     alert(old?'Changes saved.':'Product added.');
     apReset();cpAdminReload();
@@ -1127,6 +1156,53 @@ function closeViewer(){$('viewer').classList.add('hidden');document.body.style.o
 $('vTrack').addEventListener('scroll',()=>{const t=$('vTrack'),i=Math.round(t.scrollLeft/(t.clientWidth||1));if(i!==vIdx){vIdx=i;vUpd()}});
 $('vTrack').addEventListener('click',e=>{if(e.target.classList.contains('vslide'))closeViewer()});
 document.addEventListener('keydown',e=>{if($('viewer').classList.contains('hidden'))return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowRight')vStep(1);if(e.key==='ArrowLeft')vStep(-1)});
+// ===== Search (shop products + Customize designs) =====
+let srQ='',srScope='all',srTimer=null,srToken=0,cpIndex=null,srShopRes=[],srCustRes=[],detailFrom='store';
+const CP_CAT_LABEL={boys:'Boys',girls:'Girls',kids:'Kids'};
+const srTok=s=>String(s||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
+const srHit=(tok,parts)=>{const h=parts.filter(Boolean).join(' ').toLowerCase();return tok.every(t=>h.includes(t))};
+function loadCpIndex(force){
+  if(cpIndex&&!force)return Promise.resolve();
+  return db.ref('cpindex').once('value').then(s=>{const a=[];s.forEach(ch=>{a.push(Object.assign({id:ch.key},ch.val()))});cpIndex=a}).catch(()=>{cpIndex=[]});
+}
+function openSearch(){
+  hideAll();$('searchPage').classList.remove('hidden');window.scrollTo(0,0);
+  $('searchInput').value=srQ;renderSearchTabs();runSearch();
+  setTimeout(()=>{try{$('searchInput').focus()}catch(e){}},60);
+}
+function showSearchBack(){hideAll();$('searchPage').classList.remove('hidden');window.scrollTo(0,0);renderSearchTabs();renderSearchRes()}
+function detailBack(){if(detailFrom==='search')showSearchBack();else if(detailFrom==='fav')openFav();else showStore()}
+function searchTyped(){srQ=$('searchInput').value;clearTimeout(srTimer);srTimer=setTimeout(runSearch,180)}
+function clearSearch(){srQ='';$('searchInput').value='';runSearch();$('searchInput').focus()}
+function setSrScope(k){srScope=k;renderSearchTabs();runSearch()}
+function renderSearchTabs(){$('searchTabs').innerHTML=[['all','All'],['shop','Shop products'],['cust','Customize designs']].map(x=>`<button type="button" class="${srScope===x[0]?'on':''}" onclick="setSrScope('${x[0]}')">${x[1]}</button>`).join('')}
+async function runSearch(){
+  const tok=srTok(srQ),my=++srToken;
+  if(!tok.length){srShopRes=[];srCustRes=[];renderSearchRes();return}
+  srShopRes=srScope==='cust'?[]:products.filter(p=>srHit(tok,[p.name,p.id||p.key,p.cat,p.cat?catLabel(p.cat):'',p.details])).sort((a,b)=>(isSold(a)-isSold(b))||((b.created||0)-(a.created||0)));
+  if(srScope==='shop'){srCustRes=[];renderSearchRes();return}
+  renderSearchRes(true);
+  await loadCpIndex();if(my!==srToken)return;
+  const ids=cpIndex.filter(x=>srHit(tok,[x.t,x.code,x.cat,CP_CAT_LABEL[x.cat],x.sub,CP_SUB[x.sub]])).map(x=>x.id).sort().reverse().slice(0,24);
+  await Promise.all(ids.filter(id=>!cpMap[id]).map(id=>db.ref('cprods/'+id).once('value').then(s=>{if(s.exists())cpMap[id]=Object.assign({id},s.val())}).catch(()=>{})));
+  if(my!==srToken)return;
+  srCustRes=ids.map(id=>cpMap[id]).filter(Boolean);renderSearchRes();
+}
+function renderSearchRes(loading){
+  const tok=srTok(srQ),n=srShopRes.length+srCustRes.length;
+  $('srShopH').classList.toggle('hidden',!srShopRes.length);
+  $('srShop').innerHTML=srShopRes.map((p,i)=>card(p,i)).join('');
+  $('srCustH').classList.toggle('hidden',!srCustRes.length);
+  $('srCust').innerHTML=srCustRes.map(p=>cpCardHTML(p,'search')).join('');
+  $('searchMsg').textContent=!tok.length?'Type a product name or code to search the shop products and Customize designs.':(loading?'Searching...':(n?n+' result'+(n===1?'':'s')+' found':'No products found for "'+srQ.trim()+'".'));
+}
+// search list for Customize products (kept up to date from Admin)
+const cpIdx=p=>({t:p.t||'',code:p.code||'',cat:p.cat||'',sub:p.sub||''});
+function reindexList(list){list.forEach(p=>{db.ref('cpindex/'+p.id).set(cpIdx(p)).catch(()=>{})})}
+function adRebuildIndex(){
+  if(!confirm('Rebuild the search list for all Customize products? Do this once if older products do not appear in search.'))return;
+  db.ref('cprods').once('value').then(s=>{const o={};s.forEach(ch=>{o[ch.key]=cpIdx(ch.val()||{})});return db.ref('cpindex').set(o)}).then(()=>{cpIndex=null;alert('Search list rebuilt.')}).catch(()=>alert('Could not rebuild. Are you logged in and are the Firebase rules published?'));
+}
 function zoomImg(src){openViewer([src],0)}
 
 function slide(d){const s=$('slider');s.scrollBy({left:d*s.clientWidth,behavior:'smooth'})}
@@ -1136,6 +1212,7 @@ $('slider').addEventListener('scroll',()=>{
 });
 function openProduct(key){
   const p=products.find(x=>x.key===key);if(!p)return;
+  detailFrom=(!$('searchPage').classList.contains('hidden')?'search':(!$('favPage').classList.contains('hidden')?'fav':'store'));
   cur=p;curSize=null;
   hideAll();$('detail').classList.remove('hidden');window.scrollTo(0,0);
   $('dName').textContent=p.name;
@@ -1334,7 +1411,7 @@ function doLogin(){
     .catch(()=>{$('lerr').textContent='Wrong email or password.'});
 }
 function doLogout(){auth.signOut().then(showStore)}
-function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage');$('giftTab').classList.toggle('hidden',t!=='gift');$('custTab').classList.toggle('hidden',t!=='cust');$('cprodTab').classList.toggle('hidden',t!=='cprod');$('bookTab').classList.toggle('hidden',t!=='book');if(t==='cust')openCustAdmin();if(t==='cprod')openCprodAdmin();if(t==='book')openBookAdmin();if(t==='manage'&&!editKey)prefillCode($('productForm').elements['code'])}
+function tab(t){$('ordersTab').classList.toggle('hidden',t!=='orders');$('manageTab').classList.toggle('hidden',t!=='manage');$('giftTab').classList.toggle('hidden',t!=='gift');$('custTab').classList.toggle('hidden',t!=='cust');$('cprodTab').classList.toggle('hidden',t!=='cprod');$('bookTab').classList.toggle('hidden',t!=='book');if(t==='cust')openCustAdmin();if(t==='cprod')openCprodAdmin();if(t==='book')openBookAdmin();if(t==='manage'&&!editKey)prefillCode($('productForm').elements['code'],'VH')}
 function waNum(m){m=String(m).replace(/\D/g,'');return m.length===10?'91'+m:m}
 function waMsg(o){
   return `Hello ${o.customer}, thank you for ordering from ${CONFIG.shopName}! 🙏\n\nYour payment of ₹${o.total} is confirmed.\n\nOrder ID: ${o.id}\nProduct: ${o.product} (${o.code})\nSize: ${o.size}\nDelivery address: ${o.address}\n\nYour order will be delivered in 5-7 days.\nThank you for shopping with us!`;
@@ -1475,7 +1552,7 @@ function shrinkSrc(src,max,q){
 }
 function resetFormUI(){
   editKey=null;photosLoading=false;photoList=[];
-  const f=$('productForm');f.reset();f.elements['code'].readOnly=true;prefillCode(f.elements['code']);
+  const f=$('productForm');f.reset();f.elements['code'].readOnly=true;prefillCode(f.elements['code'],'VH');
   $('sizeRows').innerHTML='';$('sellPrev').textContent='';$('photoInfo').textContent='';
   $('formTitle').textContent='Add Product';$('addBtn').textContent='Add Product';
   $('cancelEdit').classList.add('hidden');
@@ -1519,7 +1596,7 @@ $('productForm').onsubmit=async e=>{
       const cx=await db.ref('cpcodes/'+ckey(code)).once('value');
       if(cx.exists()){alert('This product code is already used by a Customize product. Use a different code.');return}
     }else{
-      code=await allocCode();$('productForm').elements['code'].value=code;
+      code=await allocCode('VH');$('productForm').elements['code'].value=code;
       key=code.replace(/[.#$\[\]\/\s]/g,'-');
       const ex=await db.ref('products/'+key).once('value');
       if(ex.exists()){alert('This product code is already used. Please try again.');return}
