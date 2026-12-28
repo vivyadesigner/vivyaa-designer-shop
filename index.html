@@ -123,6 +123,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 .cal-d{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;font-weight:600;line-height:1.1}.cal-d small{font-size:9px;font-weight:500}.cal-d[onclick]{cursor:pointer}
 .cal-d.green{background:#dff3e4;color:#1f7a43;border:1px solid #b9e2c4}.cal-d.green.sel{background:#2e8b57;color:#fff;border-color:#2e8b57}
 .cal-d.red{background:#f8d9d9;color:#a33;border:1px solid #efb9b9}.cal-d.dis{background:#f4efe3;color:#c3b89b}
+.cal-d.far{border-style:dashed!important;opacity:.7}.lg.far{background:#fff;border:1px dashed #8a7a58}
 .callegend{display:flex;gap:18px;justify-content:center;font-size:12px;color:#6b5a38;margin-top:10px}.callegend .lg{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:5px}.lg.green{background:#b9e2c4}.lg.red{background:#efb9b9}
 
 .wmk{position:absolute;right:9px;bottom:9px;width:19%;max-width:62px;aspect-ratio:1;background:var(--mark) no-repeat center/contain;opacity:.6;pointer-events:none;filter:drop-shadow(0 1px 2px #0008);z-index:4}.nowm .wmk{display:none}
@@ -221,7 +222,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <h3 id="srCustH" class="favh hidden">Customize designs</h3><div id="srCust" class="cpgrid"></div></section>
 <section id="login" class="panel hidden"><h2>Admin Login</h2><label>Email</label><input id="lemail" type="email" autocomplete="username"><label>Password</label><input id="lpass" type="password" autocomplete="current-password"><button onclick="doLogin()">Login</button> <button class="outline" onclick="showStore()">Back</button><p id="lerr" class="muted"></p></section>
 
-<section id="admin" class="hidden"><h2>Admin Panel</h2><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize Settings</button><button onclick="tab('cprod')">Customize Products</button><button onclick="tab('book')" id="bkTabBtn">Bookings</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
+<section id="admin" class="hidden"><h2>Admin Panel</h2><p class="muted" style="margin:-6px 0 10px;font-size:12px">Site version: <b id="verTag"></b></p><div class="adminbar"><button onclick="tab('orders')">Orders</button><button onclick="tab('manage')">Products</button><button onclick="tab('gift')">Gift Cards</button><button onclick="tab('cust')">Customize Settings</button><button onclick="tab('cprod')">Customize Products</button><button onclick="tab('book')" id="bkTabBtn">Bookings</button><button class="outline" onclick="showStore()">Back to Store</button><button class="dark" onclick="doLogout()">Logout</button></div>
 <div id="ordersTab"><h3>Customer Orders</h3><div id="orders"></div></div>
 <div id="giftTab" class="hidden"><h3>Generate Gift Card</h3><form id="giftForm"><label>Gift card amount (₹)</label><input name="amount" type="number" min="1" required><label>Note (optional, e.g. name of the person)</label><input name="note"><button>Generate gift card</button></form><p class="muted">Valid for 60 days from today. Can be used only once. If the product costs less than the gift card, the extra amount is not carried forward.</p><h3>All Gift Cards</h3><div id="giftList"></div></div>
 <div id="custTab" class="hidden"><h3>Website logo &amp; watermark</h3>
@@ -235,7 +236,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label>Message when the same colour is available</label><input name="colYes" maxlength="150">
 <label>Message when the same colour is not available</label><input name="colNo" maxlength="250">
 <label>Bookings allowed per date</label><input name="cap" type="number" min="1" value="1">
-<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers see dates from today up to 90 days ahead. You can block or unblock dates up to 6 months ahead.</p>
+<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Dates are shown from today up to 90 days ahead (for customers and for you).</p>
 <label>Shop WhatsApp number (used by the CONTINUE TO WHATSAPP button)</label><input name="wa" inputmode="numeric" placeholder="9876543210">
 <button id="csSave">Save settings</button></form>
 </div>
@@ -253,7 +254,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <h3 style="margin-top:30px">Your Customize products <span id="cpCount" class="muted"></span></h3><input id="cpSearch" placeholder="Search by product name or code" oninput="renderApList()"><div id="cpAdminList"></div><p style="text-align:center"><button class="outline" onclick="adRebuildIndex()">Rebuild website search list</button></p><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
 </div>
 <div id="bookTab" class="hidden"><h3>Bookings</h3><div id="bkFilters" class="tabs"></div><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="true"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList"></div>
-<h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
+<h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots. Only the next 90 days are shown.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
 <div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code (created automatically: VH1, VH2, VH3 ...)</label><input name="code" readonly required><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
 <label>Size note (optional)</label><input name="sizeNote" placeholder="e.g. All measurements are in inches"><label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button> <button type="button" class="outline" onclick="addKidsSizes()">+ Kids age sizes (1-12 Years)</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
@@ -318,7 +319,7 @@ if(ready){
     openFromHash();updFavN();
   },()=>{$('products').innerHTML='<p>Could not load products. Please refresh.</p>'});
   auth.onAuthStateChanged(u=>{
-    isAdmin=!!u;renderReviews();if(u)startAdminBookings();
+    isAdmin=!!u;renderReviews();if(u){startAdminBookings();autoIndex()}
     if(u){
       db.ref('giftcards').on('value',s=>{
         const v=s.val()||{};
@@ -709,10 +710,10 @@ function loadPphotos(first){
 
 // ===== Calendar (shared by customer and admin) =====
 const addMonthsISO=n=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth()+n,last=new Date(y,m+1,0).getDate(),x=new Date(y,m,Math.min(t.getDate(),last));return iso(x.getFullYear(),x.getMonth(),x.getDate())};
-const winMax=mode=>mode==='c'?addDaysISO(90):addMonthsISO(6);
+const winMax=mode=>addDaysISO(90);
 function calHTML(st,mode){
   const lead=new Date(st.y,st.m,1).getDay(),n=new Date(st.y,st.m+1,0).getDate(),cap=capOf();
-  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=winMax(mode);
+  const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=winMax(mode),cust90=addDaysISO(90);
   let cells='';for(let i=0;i<lead;i++)cells+='<i></i>';
   for(let d=1;d<=n;d++){
     const k=iso(st.y,st.m,d);
@@ -722,7 +723,7 @@ function calHTML(st,mode){
     if(k<minD)cls='dis';
     else if(blk||full){cls='red';if(mode==='a')click=` onclick="adToggle('${k}')"`;lab=mode==='c'?(blk?'Closed':'Booked'):''}
     else{cls='green'+(mode==='c'&&bkDate===k?' sel':'');click=mode==='c'?` onclick="bkPick('${k}')"`:` onclick="adToggle('${k}')"`}
-    cells+=`<div class="cal-d ${cls}"${click}>${d}${lab?`<small>${lab}</small>`:''}${mode==='a'&&(cnt||blk)?`<small>${blk?'🚫':cnt+'/'+cap}</small>`:''}</div>`;
+    cells+=`<div class="cal-d ${cls}${mode==='a'&&k>cust90?' far':''}"${click}>${d}${lab?`<small>${lab}</small>`:''}${mode==='a'&&(cnt||blk)?`<small>${blk?'🚫':cnt+'/'+cap}</small>`:''}</div>`;
   }
   return `<div class="calh"><button type="button" class="outline" onclick="calNav('${mode}',-1)">‹</button><b>${MN[st.m]} ${st.y}</b><button type="button" class="outline" onclick="calNav('${mode}',1)">›</button></div><div class="calg">${['S','M','T','W','T','F','S'].map(x=>`<span class="cal-w">${x}</span>`).join('')}${cells}</div>`;
 }
@@ -1161,14 +1162,54 @@ let srQ='',srScope='all',srTimer=null,srToken=0,cpIndex=null,srShopRes=[],srCust
 const CP_CAT_LABEL={boys:'Boys',girls:'Girls',kids:'Kids'};
 const srTok=s=>String(s||'').toLowerCase().trim().split(/\s+/).filter(Boolean);
 const srHit=(tok,parts)=>{const h=parts.filter(Boolean).join(' ').toLowerCase();return tok.every(t=>h.includes(t))};
+async function scanCprods(){
+  const out=[];let end='';
+  for(let i=0;i<6;i++){
+    let q=db.ref('cprods').orderByKey();q=end?q.endAt(end).limitToLast(41):q.limitToLast(40);
+    const s=await q.once('value'),arr=[];
+    s.forEach(ch=>{arr.push(Object.assign({id:ch.key},ch.val()))});
+    (end?arr.filter(x=>x.id!==end):arr).forEach(p=>{cpMap[p.id]=p;out.push({id:p.id,t:p.t,code:p.code,cat:p.cat,sub:p.sub})});
+    if(arr.length<(end?41:40))break;
+    end=arr[0].id;
+  }
+  return out;
+}
 function loadCpIndex(force){
   if(cpIndex&&!force)return Promise.resolve();
-  return db.ref('cpindex').once('value').then(s=>{const a=[];s.forEach(ch=>{a.push(Object.assign({id:ch.key},ch.val()))});cpIndex=a}).catch(()=>{cpIndex=[]});
+  return db.ref('cpindex').once('value').then(s=>{const a=[];s.forEach(ch=>{a.push(Object.assign({id:ch.key},ch.val()))});return a}).catch(()=>[]).then(async a=>{
+    if(!a.length){try{a=await scanCprods()}catch(e){a=[]}}
+    else{
+      // add products that are missing from the search list (their codes are public)
+      try{
+        const cs=await db.ref('cpcodes').once('value'),have=new Set(a.map(x=>x.id)),miss=[];
+        cs.forEach(ch=>{const id=ch.val();if(typeof id==='string'&&!have.has(id))miss.push(id)});
+        await Promise.all(miss.slice(0,80).map(id=>db.ref('cprods/'+id).once('value').then(s=>{if(s.exists()){const p=Object.assign({id},s.val());cpMap[id]=p;a.push({id,t:p.t,code:p.code,cat:p.cat,sub:p.sub})}})));
+      }catch(e){}
+    }
+    cpIndex=a;
+  });
+}
+// when the admin logs in and the website search list is empty, fill it automatically
+function autoIndex(){
+  if(!db)return;
+  Promise.all([db.ref('cpindex').once('value'),db.ref('cpcodes').once('value')]).then(async r=>{
+    const have=new Set(),miss=[];
+    r[0].forEach(ch=>{have.add(ch.key)});
+    r[1].forEach(ch=>{const id=ch.val();if(typeof id==='string'&&!have.has(id))miss.push(id)});
+    if(!have.size&&!miss.length){
+      const all=await db.ref('cprods').once('value'),o={};
+      all.forEach(ch=>{o[ch.key]=cpIdx(ch.val()||{})});
+      if(Object.keys(o).length)await db.ref('cpindex').set(o);
+      return;
+    }
+    for(const id of miss.slice(0,100)){const s=await db.ref('cprods/'+id).once('value');if(s.exists())await db.ref('cpindex/'+id).set(cpIdx(s.val()))}
+  }).catch(()=>{});
 }
 function openSearch(){
   hideAll();$('searchPage').classList.remove('hidden');window.scrollTo(0,0);
   $('searchInput').value=srQ;renderSearchTabs();runSearch();
-  setTimeout(()=>{try{$('searchInput').focus()}catch(e){}},60);
+  try{$('searchInput').focus()}catch(e){}
+  setTimeout(()=>{try{$('searchInput').focus()}catch(e){}},80);
 }
 function showSearchBack(){hideAll();$('searchPage').classList.remove('hidden');window.scrollTo(0,0);renderSearchTabs();renderSearchRes()}
 function detailBack(){if(detailFrom==='search')showSearchBack();else if(detailFrom==='fav')openFav();else showStore()}
@@ -1624,6 +1665,8 @@ $('productForm').onsubmit=async e=>{
   }catch(err){alert('Could not save. Are you logged in and are the Firebase rules published?')}
   finally{btn.disabled=false;if(btn.textContent.indexOf('Saving')===0)btn.textContent=label}
 };
+const SITE_VER='r9 - 23 Dec 2026';
+try{$('verTag').textContent=SITE_VER;console.log('Vivyaa site',SITE_VER)}catch(e){}
 renderPhotoGrid();
 showStore();
 if(location.hash==='#admin')adminLogin();
