@@ -236,7 +236,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <label>Message when the same colour is available</label><input name="colYes" maxlength="150">
 <label>Message when the same colour is not available</label><input name="colNo" maxlength="250">
 <label>Bookings allowed per date</label><input name="cap" type="number" min="1" value="1">
-<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Dates are shown from today up to 90 days ahead (for customers and for you).</p>
+<label>Earliest booking date: how many days from today? (0 = from today)</label><input name="minDays" type="number" min="0" value="0"><p class="muted" style="margin:-6px 0 12px">Customers see dates from today up to 90 days ahead. You can block or unblock dates up to 6 months ahead.</p>
 <label>Shop WhatsApp number (used by the CONTINUE TO WHATSAPP button)</label><input name="wa" inputmode="numeric" placeholder="9876543210">
 <button id="csSave">Save settings</button></form>
 </div>
@@ -254,7 +254,7 @@ background:radial-gradient(ellipse at 85% 20%,#5a4116 0,transparent 55%),radial-
 <h3 style="margin-top:30px">Your Customize products <span id="cpCount" class="muted"></span></h3><input id="cpSearch" placeholder="Search by product name or code" oninput="renderApList()"><div id="cpAdminList"></div><p style="text-align:center"><button class="outline" onclick="adRebuildIndex()">Rebuild website search list</button></p><div style="text-align:center;margin:10px 0"><button id="cpAdminMore" class="outline hidden" onclick="cpAdminLoad(false)">Load more</button></div>
 </div>
 <div id="bookTab" class="hidden"><h3>Bookings</h3><div id="bkFilters" class="tabs"></div><button type="button" id="bkToggle" class="cptoggle" onclick="toggleBkList()" aria-expanded="true"><span id="bkToggleTxt">Bookings List</span><i class="chev">▾</i></button><div id="bkAdminList"></div>
-<h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots. Only the next 90 days are shown.</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
+<h3 style="margin-top:30px">Block dates</h3><p class="muted">Tap a date to block or unblock it. Red means blocked or full. The small number shows bookings / slots. You can manage dates up to 6 months ahead, but <b>customers see only the next 90 days</b> (dates with a dotted border are not shown to customers yet).</p><div id="adCal" class="cal"></div><div class="callegend"><span><i class="lg green"></i>Available</span><span><i class="lg red"></i>Full / blocked</span><span><i class="lg far"></i>Beyond 90 days</span></div><p style="text-align:center;margin-top:12px"><button class="outline" onclick="adRecalc()">Recalculate slots from bookings</button></p></div>
 <div id="manageTab" class="hidden"><h3 id="formTitle">Add Product</h3><form id="productForm"><label>Product name</label><input name="name" required><label>Product code (created automatically: VH1, VH2, VH3 ...)</label><input name="code" readonly required><label>Category *</label><select name="cat" required><option value="">Select category</option><option value="girls">Girls</option><option value="boys">Boys</option><option value="kids">Kids</option></select><label>Price / MRP (₹)</label><input name="price" type="number" min="1" required><label>Discount % (0 = no discount)</label><input name="discount" type="number" min="0" max="90" value="0"><p id="sellPrev" class="muted" style="margin:-6px 0 10px"></p><label>Shipping charge (₹) - 0 for free shipping</label><input name="shipping" type="number" min="0" value="0"><label>Material / Details</label><textarea name="details" rows="3"></textarea>
 <label>Size note (optional)</label><input name="sizeNote" placeholder="e.g. All measurements are in inches"><label>Sizes with measurements (fill what you want customers to see)</label><div id="sizeRows"></div><button type="button" class="outline" onclick="addSizeRow()">+ Add size</button> <button type="button" class="outline" onclick="addStdSizes()">+ S, M, L, XL, XXL</button> <button type="button" class="outline" onclick="addKidsSizes()">+ Kids age sizes (1-12 Years)</button>
 <label style="display:block;margin-top:14px">Product photos (up to 8)</label><div id="photoGrid" class="pgrid"></div><input id="photoPick" type="file" accept="image/*" multiple style="display:none"><button type="button" class="outline" onclick="document.getElementById('photoPick').click()">+ Add photos</button><p id="photoHelp" class="muted" style="margin:6px 0 0"></p><p id="photoInfo" class="muted" style="margin:2px 0 10px"></p>
@@ -710,7 +710,7 @@ function loadPphotos(first){
 
 // ===== Calendar (shared by customer and admin) =====
 const addMonthsISO=n=>{const t=new Date(),y=t.getFullYear(),m=t.getMonth()+n,last=new Date(y,m+1,0).getDate(),x=new Date(y,m,Math.min(t.getDate(),last));return iso(x.getFullYear(),x.getMonth(),x.getDate())};
-const winMax=mode=>addDaysISO(90);
+const winMax=mode=>mode==='c'?addDaysISO(90):addMonthsISO(6);
 function calHTML(st,mode){
   const lead=new Date(st.y,st.m,1).getDay(),n=new Date(st.y,st.m+1,0).getDate(),cap=capOf();
   const minD=mode==='c'?addDaysISO(minOf()):addDaysISO(0),maxD=winMax(mode),cust90=addDaysISO(90);
@@ -1665,7 +1665,7 @@ $('productForm').onsubmit=async e=>{
   }catch(err){alert('Could not save. Are you logged in and are the Firebase rules published?')}
   finally{btn.disabled=false;if(btn.textContent.indexOf('Saving')===0)btn.textContent=label}
 };
-const SITE_VER='r9 - 23 Dec 2026';
+const SITE_VER='r10 - 28 Dec 2026';
 try{$('verTag').textContent=SITE_VER;console.log('Vivyaa site',SITE_VER)}catch(e){}
 renderPhotoGrid();
 showStore();
